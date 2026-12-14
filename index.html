@@ -3,15 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Happy Birthday Moni ❤️ </title>
+  <title>Happy Birthday ❤️ Jan 12</title>
   <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    *, *::after, *::before {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --dark-color: #000;
+    }
+
     html, body {
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #fff;
+      background-color: var(--dark-color);
       font-family: 'Work Sans', sans-serif;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
@@ -29,7 +38,7 @@
       justify-content: center;
       padding: 24px;
       text-align: center;
-      z-index: 20;
+      z-index: 50;
       cursor: pointer;
       transition: opacity 0.9s ease, transform 0.9s ease;
     }
@@ -57,7 +66,6 @@
     .s1-title { font-size: 2.3rem; font-weight: 400; margin-bottom: 10px; }
     .s1-sub { font-size: 1.15rem; color: #666; line-height: 1.45; }
 
-    /* Fake chat box */
     .chat-box {
       border: 1.5px solid #e2e8f0;
       border-radius: 14px;
@@ -112,12 +120,11 @@
       color: #111;
     }
 
-    /* Polaroid / Birthday Card frame */
     .bday-card {
       background: #fff;
       padding: 20px 20px 26px;
       border-radius: 18px;
-      box-shadow: 0 20px 50px rgba(225, 29, 72, 0.2);
+      box-shadow: 0 20px 50px rgba(176, 16, 48, 0.22);
       border: 1px solid #ffe4e6;
       max-width: 340px;
       margin: 0 auto;
@@ -125,13 +132,13 @@
     .bday-banner {
       font-family: 'Playfair Display', serif;
       font-size: 1.85rem;
-      color: #dc2626;
+      color: #b01030;
       margin-bottom: 8px;
     }
     .bday-date {
       display: inline-block;
       background: #fee2e2;
-      color: #b91c1c;
+      color: #8b0a24;
       font-size: 0.85rem;
       font-weight: 600;
       padding: 4px 12px;
@@ -157,7 +164,6 @@
       pointer-events: none;
     }
 
-    /* Floating balloons */
     .balloon {
       position: fixed;
       bottom: -80px;
@@ -165,7 +171,7 @@
       height: 46px;
       border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
       opacity: 0.88;
-      z-index: 25;
+      z-index: 60;
       pointer-events: none;
       animation: floatUp linear forwards;
     }
@@ -182,20 +188,249 @@
       to { transform: translateY(-120vh) rotate(12deg); }
     }
 
-    /* ================= PART 2 & 3: ASCII FLOWERS, RED HEART & GIFTS ================= */
-    #part2 {
+    /* ================= PART 2A: CSS BLOSSOMING FLOWERS AT MAGICAL NIGHT ================= */
+    #flowerStage {
       position: fixed;
       inset: 0;
-      background: #060204;
-      color: #ff3b5c;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      min-height: 100vh;
+      background-color: var(--dark-color);
+      overflow: hidden;
+      perspective: 1000px;
+      z-index: 20;
+      cursor: pointer;
+      transition: opacity 0.9s ease;
+    }
+    #flowerStage.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+.night { position: fixed; left: 50%; top: 0; transform: translateX(-50%); width: 100%; height: 100%; filter: blur(0.1vmin); background-image: radial-gradient(
+      ellipse at top,
+      transparent 0%,
+      var(--dark-color)
+    ),
+    radial-gradient(
+      ellipse at bottom,
+      var(--dark-color),
+      rgba(145, 233, 255, 0.2)
+    ),
+    repeating-linear-gradient(
+      220deg,
+      rgb(0, 0, 0) 0px,
+      rgb(0, 0, 0) 19px,
+      transparent 19px,
+      transparent 22px
+    ),
+    repeating-linear-gradient(
+      189deg,
+      rgb(0, 0, 0) 0px,
+      rgb(0, 0, 0) 19px,
+      transparent 19px,
+      transparent 22px
+    ),
+    repeating-linear-gradient(
+      148deg,
+      rgb(0, 0, 0) 0px,
+      rgb(0, 0, 0) 19px,
+      transparent 19px,
+      transparent 22px
+    ),
+    linear-gradient(90deg, rgb(0, 255, 250), rgb(240, 240, 240)); }
+.flowers { position: relative; transform: scale(0.9); }
+.flower { position: absolute; bottom: 10vmin; transform-origin: bottom center; z-index: 10; --fl-speed: 0.8s; }
+.flower--1 { animation: moving-flower-1 4s linear infinite; }
+.flower--1 .flower__line { height: 70vmin; animation-delay: 0.3s; }
+.flower--1 .flower__line__leaf--1 { animation: blooming-leaf-right var(--fl-speed) 1.6s backwards; }
+.flower--1 .flower__line__leaf--2 { animation: blooming-leaf-right var(--fl-speed) 1.4s backwards; }
+.flower--1 .flower__line__leaf--3 { animation: blooming-leaf-left var(--fl-speed) 1.2s backwards; }
+.flower--1 .flower__line__leaf--4 { animation: blooming-leaf-left var(--fl-speed) 1s backwards; }
+.flower--1 .flower__line__leaf--5 { animation: blooming-leaf-right var(--fl-speed) 1.8s backwards; }
+.flower--1 .flower__line__leaf--6 { animation: blooming-leaf-left var(--fl-speed) 2s backwards; }
+.flower--2 { left: 50%; transform: rotate(20deg); animation: moving-flower-2 4s linear infinite; }
+.flower--2 .flower__line { height: 60vmin; animation-delay: 0.6s; }
+.flower--2 .flower__line__leaf--1 { animation: blooming-leaf-right var(--fl-speed) 1.9s backwards; }
+.flower--2 .flower__line__leaf--2 { animation: blooming-leaf-right var(--fl-speed) 1.7s backwards; }
+.flower--2 .flower__line__leaf--3 { animation: blooming-leaf-left var(--fl-speed) 1.5s backwards; }
+.flower--2 .flower__line__leaf--4 { animation: blooming-leaf-left var(--fl-speed) 1.3s backwards; }
+.flower--3 { left: 50%; transform: rotate(-15deg); animation: moving-flower-3 4s linear infinite; }
+.flower--3 .flower__line { animation-delay: 0.9s; }
+.flower--3 .flower__line__leaf--1 { animation: blooming-leaf-right var(--fl-speed) 2.5s backwards; }
+.flower--3 .flower__line__leaf--2 { animation: blooming-leaf-right var(--fl-speed) 2.3s backwards; }
+.flower--3 .flower__line__leaf--3 { animation: blooming-leaf-left var(--fl-speed) 2.1s backwards; }
+.flower--3 .flower__line__leaf--4 { animation: blooming-leaf-left var(--fl-speed) 1.9s backwards; }
+.flower__leafs { position: relative; animation: blooming-flower 2s backwards; }
+.flower__leafs--1 { animation-delay: 1.1s; }
+.flower__leafs--2 { animation-delay: 1.4s; }
+.flower__leafs--3 { animation-delay: 1.7s; }
+.flower__leafs::after { content: ""; position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); width: 8vmin; height: 8vmin; background-color: #6bf0ff; filter: blur(10vmin); }
+.flower__leaf { position: absolute; bottom: 0; left: 50%; width: 8vmin; height: 11vmin; border-radius: 51% 49% 47% 53% / 44% 45% 55% 69%; background-color: #a7ffee; background-image: linear-gradient(to top, #54b8aa, #a7ffee); transform-origin: bottom center; opacity: 0.9; box-shadow: inset 0 0 2vmin rgba(255, 255, 255, 0.5); }
+.flower__leaf--1 { transform: translate(-10%, 1%) rotateY(40deg) rotateX(-50deg); }
+.flower__leaf--2 { transform: translate(-50%, -4%) rotateX(40deg); }
+.flower__leaf--3 { transform: translate(-90%, 0%) rotateY(45deg) rotateX(50deg); }
+.flower__leaf--4 { width: 8vmin; height: 8vmin; transform-origin: bottom left; border-radius: 4vmin 10vmin 4vmin 4vmin; transform: translate(-0%, 18%) rotateX(70deg) rotate(-43deg); background-image: linear-gradient(to top, #39c6d6, #a7ffee); z-index: 1; opacity: 0.8; }
+.flower__white-circle { position: absolute; left: -3.5vmin; top: -3vmin; width: 9vmin; height: 4vmin; border-radius: 50%; background-color: #fff; }
+.flower__white-circle::after { content: ""; position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); width: 60%; height: 60%; border-radius: inherit; background-image: repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px),
+        repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px),
+        repeating-linear-gradient(67.5deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px),
+        repeating-linear-gradient(112.5deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px),
+        repeating-linear-gradient(22.5deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px),
+        repeating-linear-gradient(157.5deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px),
+        linear-gradient(90deg, rgb(255, 235, 18), rgb(255, 206, 0)); }
+.flower__line { height: 55vmin; width: 1.5vmin; background-image: linear-gradient(to left, rgba(0, 0, 0, 0.2), transparent, rgba(255, 255, 255, 0.2)),
+      linear-gradient(to top, transparent 10%, #14757a, #39c6d6); box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.5); animation: grow-flower-tree 4s backwards; }
+.flower__line__leaf { --w: 7vmin; --h: calc(var(--w) + 2vmin); position: absolute; top: 20%; left: 90%; width: var(--w); height: var(--h); border-top-right-radius: var(--h); border-bottom-left-radius: var(--h); background-image: linear-gradient(to top, rgba(20, 117, 122, 0.4), #39c6d6); }
+.flower__line__leaf--1 { transform: rotate(70deg) rotateY(30deg); }
+.flower__line__leaf--2 { top: 45%; transform: rotate(70deg) rotateY(30deg); }
+.flower__line__leaf--3, .flower__line__leaf--4, .flower__line__leaf--6 { border-top-right-radius: 0; border-bottom-left-radius: 0; border-top-left-radius: var(--h); border-bottom-right-radius: var(--h); left: -460%; top: 12%; transform: rotate(-70deg) rotateY(30deg); }
+.flower__line__leaf--4 { top: 40%; }
+.flower__line__leaf--5 { top: 0; transform-origin: left; transform: rotate(70deg) rotateY(30deg) scale(0.6); }
+.flower__line__leaf--6 { top: -2%; left: -450%; transform-origin: right; transform: rotate(-70deg) rotateY(30deg) scale(0.6); }
+.flower__light { position: absolute; bottom: 0vmin; width: 1vmin; height: 1vmin; background-color: rgb(255, 251, 0); border-radius: 50%; filter: blur(0.2vmin); animation: light-ans 4s linear infinite backwards; }
+.flower__light:nth-child(odd) { background-color: #23f0ff; }
+.flower__light--1 { left: -2vmin; animation-delay: 1s; }
+.flower__light--2 { left: 3vmin; animation-delay: 0.5s; }
+.flower__light--3 { left: -6vmin; animation-delay: 0.3s; }
+.flower__light--4 { left: 6vmin; animation-delay: 0.9s; }
+.flower__light--5 { left: -1vmin; animation-delay: 1.5s; }
+.flower__light--6 { left: -4vmin; animation-delay: 3s; }
+.flower__light--7 { left: 3vmin; animation-delay: 2s; }
+.flower__light--8 { left: -6vmin; animation-delay: 3.5s; }
+.flower__grass { --c: #159faa; --line-w: 1.5vmin; position: absolute; bottom: 12vmin; left: -7vmin; display: flex; flex-direction: column; align-items: flex-end; z-index: 20; transform-origin: bottom center; transform: rotate(-48deg) rotateY(40deg); }
+.flower__grass--1 { animation: moving-grass 2s linear infinite; }
+.flower__grass--2 { left: 2vmin; bottom: 10vmin; transform: scale(0.5) rotate(75deg) rotateX(10deg) rotateY(-200deg); opacity: 0.8; z-index: 0; animation: moving-grass--2 1.5s linear infinite; }
+.flower__grass--top { width: 7vmin; height: 10vmin; border-top-right-radius: 100%; border-right: var(--line-w) solid var(--c); transform-origin: bottom center; transform: rotate(-2deg); }
+.flower__grass--bottom { margin-top: -2px; width: var(--line-w); height: 25vmin; background-image: linear-gradient(to top, transparent, var(--c)); }
+.flower__grass__leaf { --size: 10vmin; position: absolute; width: calc(var(--size) * 2.1); height: var(--size); border-top-left-radius: var(--size); border-top-right-radius: var(--size); background-image: linear-gradient(to top, transparent, transparent 30%, var(--c)); z-index: 100; }
+.flower__grass__leaf--1 { top: -6%; left: 30%; --size: 6vmin; transform: rotate(-20deg); animation: growing-grass-ans--1 2s 2.6s backwards; }
+.flower__grass__leaf--2 { top: -5%; left: -110%; --size: 6vmin; transform: rotate(10deg); animation: growing-grass-ans--2 2s 2.4s linear backwards; }
+.flower__grass__leaf--3 { top: 5%; left: 60%; --size: 8vmin; transform: rotate(-18deg) rotateX(-20deg); animation: growing-grass-ans--3 2s 2.2s linear backwards; }
+.flower__grass__leaf--4 { top: 6%; left: -135%; --size: 8vmin; transform: rotate(2deg); animation: growing-grass-ans--4 2s 2s linear backwards; }
+.flower__grass__leaf--5 { top: 20%; left: 60%; --size: 10vmin; transform: rotate(-24deg) rotateX(-20deg); animation: growing-grass-ans--5 2s 1.8s linear backwards; }
+.flower__grass__leaf--6 { top: 22%; left: -180%; --size: 10vmin; transform: rotate(10deg); animation: growing-grass-ans--6 2s 1.6s linear backwards; }
+.flower__grass__leaf--7 { top: 39%; left: 70%; --size: 10vmin; transform: rotate(-10deg); animation: growing-grass-ans--7 2s 1.4s linear backwards; }
+.flower__grass__leaf--8 { top: 40%; left: -215%; --size: 11vmin; transform: rotate(10deg); animation: growing-grass-ans--8 2s 1.2s linear backwards; }
+.flower__grass__overlay { position: absolute; top: -10%; right: 0%; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.6); filter: blur(1.5vmin); z-index: 100; }
+.flower__g-long { --w: 2vmin; --h: 6vmin; --c: #159faa; position: absolute; bottom: 10vmin; left: -3vmin; transform-origin: bottom center; transform: rotate(-30deg) rotateY(-20deg); display: flex; flex-direction: column; align-items: flex-end; animation: flower-g-long-ans 3s linear infinite; }
+.flower__g-long__top { top: calc(var(--h) * -1); width: calc(var(--w) + 1vmin); height: var(--h); border-top-right-radius: 100%; border-right: 0.7vmin solid var(--c); transform: translate(-0.7vmin, 1vmin); }
+.flower__g-long__bottom { width: var(--w); height: 50vmin; transform-origin: bottom center; background-image: linear-gradient(to top, transparent 30%, var(--c)); box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.5); clip-path: polygon(35% 0, 65% 1%, 100% 100%, 0% 100%); }
+.flower__g-right { position: absolute; bottom: 6vmin; left: -2vmin; transform-origin: bottom left; transform: rotate(20deg); }
+.flower__g-right .leaf { width: 30vmin; height: 50vmin; border-top-left-radius: 100%; border-left: 2vmin solid #079097; background-image: linear-gradient(to bottom, transparent, var(--dark-color) 60%); -webkit-mask-image: linear-gradient(to top, transparent 30%, #079097 60%); }
+.flower__g-right--1 { animation: flower-g-right-ans 2.5s linear infinite; }
+.flower__g-right--2 { left: 5vmin; transform: rotateY(-180deg); animation: flower-g-right-ans--2 3s linear infinite; }
+.flower__g-right--2 .leaf { height: 75vmin; filter: blur(0.3vmin); opacity: 0.8; }
+.flower__g-front { position: absolute; bottom: 6vmin; left: 2.5vmin; z-index: 100; transform-origin: bottom center; transform: rotate(-28deg) rotateY(30deg) scale(1.04); animation: flower__g-front-ans 2s linear infinite; }
+.flower__g-front__line { width: 0.3vmin; height: 20vmin; background-image: linear-gradient(to top, transparent, #079097, transparent 100%); position: relative; }
+.flower__g-front__leaf-wrapper { position: absolute; top: 0; left: 0; transform-origin: bottom left; transform: rotate(10deg); }
+.flower__g-front__leaf-wrapper:nth-child(even) { left: 0vmin; transform: rotateY(-180deg) rotate(5deg); animation: flower__g-front__leaf-left-ans 1s ease-in backwards; }
+.flower__g-front__leaf-wrapper:nth-child(odd) { animation: flower__g-front__leaf-ans 1s ease-in backwards; }
+.flower__g-front__leaf-wrapper--1 { top: -8vmin; transform: scale(0.7); animation: flower__g-front__leaf-ans 1s 5.5s ease-in backwards !important; }
+.flower__g-front__leaf-wrapper--2 { top: -8vmin; transform: rotateY(-180deg) scale(0.7) !important; animation: flower__g-front__leaf-left-ans-2 1s 4.6s ease-in backwards !important; animation-delay: 5.2s !important; }
+.flower__g-front__leaf-wrapper--3 { top: -3vmin; animation: flower__g-front__leaf-ans 1s 4.6s ease-in backwards; animation-delay: 4.9s !important; }
+.flower__g-front__leaf-wrapper--4 { top: -3vmin; transform: rotateY(-180deg) scale(0.9) !important; animation: flower__g-front__leaf-left-ans-2 1s 4.6s ease-in backwards !important; }
+.flower__g-front__leaf-wrapper--5 { top: 2vmin; animation-delay: 4.3s !important; }
+.flower__g-front__leaf-wrapper--6 { top: 2vmin; animation-delay: 4.1s !important; }
+.flower__g-front__leaf-wrapper--7 { top: 6.5vmin; animation-delay: 3.8s !important; }
+.flower__g-front__leaf-wrapper--8 { top: 6.5vmin; animation-delay: 3.5s !important; }
+.flower__g-front__leaf { width: 10vmin; height: 10vmin; border-radius: 100% 0% 0% 100% / 100% 100% 0% 0%; box-shadow: inset 0 2px 1vmin hsla(184, 97%, 58%, 0.2); background-image: linear-gradient(to bottom left, transparent, var(--dark-color)),
+        linear-gradient(to bottom right, #159faa 50%, transparent 50%, transparent); -webkit-mask-image: linear-gradient(to bottom right, #159faa 50%, transparent 50%, transparent); mask-image: linear-gradient(to bottom right, #159faa 50%, transparent 50%, transparent); }
+.flower__g-fr { position: absolute; bottom: -4vmin; left: 0vmin; transform-origin: bottom left; z-index: 10; animation: flower__g-fr-ans 2s linear infinite; }
+.flower__g-fr .leaf { width: 30vmin; height: 50vmin; border-top-left-radius: 100%; border-left: 2vmin solid #079097; -webkit-mask-image: linear-gradient(to top, transparent 25%, #079097 50%); position: relative; z-index: 1; }
+.flower__g-fr__leaf { position: absolute; top: 0; left: 0; width: 10vmin; height: 10vmin; border-radius: 100% 0% 0% 100% / 100% 100% 0% 0%; box-shadow: inset 0 2px 1vmin hsla(184, 97%, 58%, 0.2); background-image: linear-gradient(to bottom left, transparent, var(--dark-color) 98%),
+        linear-gradient(to bottom right, #23f0ff 45%, transparent 50%, transparent); -webkit-mask-image: linear-gradient(135deg, #159faa 40%, transparent 50%, transparent); }
+.flower__g-fr__leaf--1 { left: 20vmin; transform: rotate(45deg); animation: flower__g-fr-leaft-ans-1 0.5s 5.2s linear backwards; }
+.flower__g-fr__leaf--2 { left: 12vmin; top: -7vmin; transform: rotate(25deg) rotateY(-180deg); animation: flower__g-fr-leaft-ans-6 0.5s 5s linear backwards; }
+.flower__g-fr__leaf--3 { left: 15vmin; top: 6vmin; transform: rotate(55deg); animation: flower__g-fr-leaft-ans-5 0.5s 4.8s linear backwards; }
+.flower__g-fr__leaf--4 { left: 6vmin; top: -2vmin; transform: rotate(25deg) rotateY(-180deg); animation: flower__g-fr-leaft-ans-6 0.5s 4.6s linear backwards; }
+.flower__g-fr__leaf--5 { left: 10vmin; top: 14vmin; transform: rotate(55deg); animation: flower__g-fr-leaft-ans-5 0.5s 4.4s linear backwards; }
+.flower__g-fr__leaf--6 { left: 0vmin; top: 6vmin; transform: rotate(25deg) rotateY(-180deg); animation: flower__g-fr-leaft-ans-6 0.5s 4.2s linear backwards; }
+.flower__g-fr__leaf--7 { left: 5vmin; top: 22vmin; transform: rotate(45deg); animation: flower__g-fr-leaft-ans-7 0.5s 4s linear backwards; }
+.flower__g-fr__leaf--8 { left: -4vmin; top: 15vmin; transform: rotate(15deg) rotateY(-180deg); animation: flower__g-fr-leaft-ans-8 0.5s 3.8s linear backwards; }
+.long-g { position: absolute; bottom: 25vmin; left: -42vmin; transform-origin: bottom left; }
+.long-g--1 { bottom: 0vmin; transform: scale(0.8) rotate(-5deg); }
+.long-g--1 .leaf { -webkit-mask-image: linear-gradient(to top, transparent 40%, #079097 80%) !important; }
+.long-g--1 .leaf--1 { --w: 5vmin; --h: 60vmin; left: -2vmin; transform: rotate(3deg) rotateY(-180deg); }
+.long-g--2, .long-g--3 { bottom: -3vmin; left: -35vmin; transform-origin: center; transform: scale(0.6) rotateX(60deg); }
+.long-g--2 .leaf, .long-g--3 .leaf { -webkit-mask-image: linear-gradient(to top, transparent 50%, #079097 80%) !important; }
+.long-g--2 .leaf--1, .long-g--3 .leaf--1 { left: -1vmin; transform: rotateY(-180deg); }
+.long-g--3 { left: -17vmin; bottom: 0vmin; }
+.long-g--3 .leaf { -webkit-mask-image: linear-gradient(to top, transparent 40%, #079097 80%) !important; }
+.long-g--4 { left: 25vmin; bottom: -3vmin; transform-origin: center; transform: scale(0.6) rotateX(60deg); }
+.long-g--4 .leaf { -webkit-mask-image: linear-gradient(to top, transparent 50%, #079097 80%) !important; }
+.long-g--5 { left: 42vmin; bottom: 0vmin; transform: scale(0.8) rotate(2deg); }
+.long-g--6 { left: 0vmin; bottom: -20vmin; z-index: 100; filter: blur(0.3vmin); transform: scale(0.8) rotate(2deg); }
+.long-g--7 { left: 35vmin; bottom: 20vmin; z-index: -1; filter: blur(0.3vmin); transform: scale(0.6) rotate(2deg); opacity: 0.7; }
+.long-g .leaf { --w: 15vmin; --h: 40vmin; --c: #1aaa15; position: absolute; bottom: 0; width: var(--w); height: var(--h); border-top-left-radius: 100%; border-left: 2vmin solid var(--c); -webkit-mask-image: linear-gradient(to top, transparent 20%, var(--dark-color)); transform-origin: bottom center; }
+.long-g .leaf--0 { left: 2vmin; animation: leaf-ans-1 4s linear infinite; }
+.long-g .leaf--1 { --w: 5vmin; --h: 60vmin; animation: leaf-ans-1 4s linear infinite; }
+.long-g .leaf--2 { --w: 10vmin; --h: 40vmin; left: -0.5vmin; bottom: 5vmin; transform-origin: bottom left; transform: rotateY(-180deg); animation: leaf-ans-2 3s linear infinite; }
+.long-g .leaf--3 { --w: 5vmin; --h: 30vmin; left: -1vmin; bottom: 3.2vmin; transform-origin: bottom left; transform: rotate(-10deg) rotateY(-180deg); animation: leaf-ans-3 3s linear infinite; }
+
+@keyframes growing-grass-ans--1 { 0% { transform-origin: bottom left; transform: rotate(-20deg) scale(0); } }
+@keyframes growing-grass-ans--2 { 0% { transform-origin: bottom right; transform: rotate(10deg) scale(0); } }
+@keyframes growing-grass-ans--3 { 0% { transform-origin: bottom left; transform: rotate(-18deg) rotateX(-20deg) scale(0); } }
+@keyframes growing-grass-ans--4 { 0% { transform-origin: bottom right; transform: rotate(2deg) scale(0); } }
+@keyframes growing-grass-ans--5 { 0% { transform-origin: bottom left; transform: rotate(-24deg) rotateX(-20deg) scale(0); } }
+@keyframes growing-grass-ans--6 { 0% { transform-origin: bottom right; transform: rotate(10deg) scale(0); } }
+@keyframes growing-grass-ans--7 { 0% { transform-origin: bottom left; transform: rotate(-10deg) scale(0); } }
+@keyframes growing-grass-ans--8 { 0% { transform-origin: bottom right; transform: rotate(10deg) scale(0); } }
+@keyframes flower-g-long-ans { 0%, 100% { transform: rotate(-30deg) rotateY(-20deg); } 50% { transform: rotate(-32deg) rotateY(-20deg); } }
+@keyframes flower-g-right-ans { 0%, 100% { transform: rotate(20deg); } 50% { transform: rotate(24deg) rotateX(-20deg); } }
+@keyframes flower-g-right-ans--2 { 0%, 100% { transform: rotateY(-180deg) rotate(0deg) rotateX(-20deg); } 50% { transform: rotateY(-180deg) rotate(6deg) rotateX(-20deg); } }
+@keyframes flower__g-front-ans { 0%, 100% { transform: rotate(-28deg) rotateY(30deg) scale(1.04); } 50% { transform: rotate(-35deg) rotateY(40deg) scale(1.04); } }
+@keyframes flower__g-front__leaf-left-ans-2 { 0% { transform: rotateY(-180deg) scale(0); } }
+@keyframes flower__g-front__leaf-ans { 0% { transform: rotate(10deg) scale(0); } }
+@keyframes flower__g-front__leaf-left-ans { 0% { transform: rotateY(-180deg) rotate(5deg) scale(0); } }
+@keyframes flower__g-fr-ans { 0%, 100% { transform: rotate(2deg); } 50% { transform: rotate(4deg); } }
+@keyframes flower__g-fr-leaft-ans-1 { 0% { transform-origin: left; transform: rotate(45deg) scale(0); } }
+@keyframes flower__g-fr-leaft-ans-5 { 0% { transform-origin: left; transform: rotate(55deg) scale(0); } }
+@keyframes flower__g-fr-leaft-ans-6 { 0% { transform-origin: right; transform: rotate(25deg) rotateY(-180deg) scale(0); } }
+@keyframes flower__g-fr-leaft-ans-7 { 0% { transform-origin: left; transform: rotate(45deg) scale(0); } }
+@keyframes flower__g-fr-leaft-ans-8 { 0% { transform-origin: right; transform: rotate(15deg) rotateY(-180deg) scale(0); } }
+@keyframes leaf-ans-1 { 0%, 100% { transform: rotate(-5deg) scale(1); } 50% { transform: rotate(5deg) scale(1.1); } }
+@keyframes leaf-ans-2 { 0%, 100% { transform: rotateY(-180deg) rotate(5deg); } 50% { transform: rotateY(-180deg) rotate(0deg) scale(1.1); } }
+@keyframes leaf-ans-3 { 0%, 100% { transform: rotate(-10deg) rotateY(-180deg); } 50% { transform: rotate(-20deg) rotateY(-180deg); } }
+@keyframes grow-ans { 0% { transform: scale(0); opacity: 0; } }
+@keyframes light-ans {
+  0% { opacity: 0; transform: translateY(0vmin); }
+  25% { opacity: 1; transform: translateY(-5vmin) translateX(-2vmin); }
+  50% { opacity: 1; transform: translateY(-15vmin) translateX(2vmin); filter: blur(0.2vmin); }
+  75% { transform: translateY(-20vmin) translateX(-2vmin); filter: blur(0.2vmin); }
+  100% { transform: translateY(-30vmin); opacity: 0; filter: blur(1vmin); }
+}
+@keyframes moving-flower-1 { 0%, 100% { transform: rotate(2deg); } 50% { transform: rotate(-2deg); } }
+@keyframes moving-flower-2 { 0%, 100% { transform: rotate(18deg); } 50% { transform: rotate(14deg); } }
+@keyframes moving-flower-3 { 0%, 100% { transform: rotate(-18deg); } 50% { transform: rotate(-20deg) rotateY(-10deg); } }
+@keyframes blooming-leaf-right { 0% { transform-origin: left; transform: rotate(70deg) rotateY(30deg) scale(0); } }
+@keyframes blooming-leaf-left { 0% { transform-origin: right; transform: rotate(-70deg) rotateY(30deg) scale(0); } }
+@keyframes grow-flower-tree { 0% { height: 0; border-radius: 1vmin; } }
+@keyframes blooming-flower { 0% { transform: scale(0); } }
+@keyframes moving-grass { 0%, 100% { transform: rotate(-48deg) rotateY(40deg); } 50% { transform: rotate(-50deg) rotateY(40deg); } }
+@keyframes moving-grass--2 { 0%, 100% { transform: scale(0.5) rotate(75deg) rotateX(10deg) rotateY(-200deg); } 50% { transform: scale(0.5) rotate(79deg) rotateX(10deg) rotateY(-200deg); } }
+@keyframes growing-grass-ans { 0% { transform: scale(0); } }
+
+.grow-ans { animation: grow-ans 2s var(--d) backwards; }
+.growing-grass { animation: growing-grass-ans 1s 2s backwards; }
+.not-loaded * { animation-play-state: paused !important; }
+
+
+    /* ================= PART 2B: SOLID BUGATTI / BURGUNDY HEART ================= */
+    #heartStage {
+      position: fixed;
+      inset: 0;
+      background: #070204;
+      color: #c9183c;
       font-family: 'JetBrains Mono', monospace;
       opacity: 0;
       pointer-events: none;
       transition: opacity 1s ease;
-      z-index: 10;
+      z-index: 15;
       cursor: pointer;
     }
-    #part2.active {
+    #heartStage.active {
       opacity: 1;
       pointer-events: auto;
     }
@@ -208,25 +443,28 @@
     /* Bottom Action Pill */
     #hud {
       position: fixed;
-      bottom: 26px;
+      bottom: 24px;
       left: 0;
       right: 0;
-      z-index: 30;
-      display: flex;
+      z-index: 35;
+      display: none;
       justify-content: center;
       padding: 0 16px;
       pointer-events: none;
     }
+    #hud.visible {
+      display: flex;
+    }
     .action-btn {
-      background: rgba(220, 20, 50, 0.24);
-      border: 1px solid rgba(255, 75, 95, 0.55);
-      color: #ffdce2;
-      padding: 11px 22px;
+      background: rgba(145, 14, 42, 0.32);
+      border: 1px solid rgba(215, 45, 78, 0.55);
+      color: #ffe0e6;
+      padding: 10px 20px;
       border-radius: 999px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
+      font-size: 12.5px;
       backdrop-filter: blur(8px);
-      box-shadow: 0 0 22px rgba(235, 20, 50, 0.35);
+      box-shadow: 0 0 22px rgba(175, 18, 48, 0.38);
       animation: pulse 2s infinite;
     }
     @keyframes pulse {
@@ -238,7 +476,7 @@
     #giftOverlay {
       position: fixed;
       inset: 0;
-      background: rgba(6, 2, 4, 0.8);
+      background: rgba(6, 2, 4, 0.82);
       backdrop-filter: blur(8px);
       z-index: 40;
       display: none;
@@ -263,7 +501,7 @@
     .gift-header h2 {
       font-family: 'Playfair Display', serif;
       font-size: 1.65rem;
-      color: #ff4d6d;
+      color: #d9264b;
       margin-bottom: 6px;
     }
     .gift-header p {
@@ -281,7 +519,7 @@
     }
     .gift-card {
       background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 77, 109, 0.35);
+      border: 1px solid rgba(217, 38, 75, 0.38);
       border-radius: 16px;
       padding: 15px 18px;
       color: #fff;
@@ -296,12 +534,12 @@
       cursor: not-allowed;
     }
     .gift-card.unlocked {
-      border-color: #ff2a55;
-      box-shadow: 0 0 22px rgba(255, 30, 70, 0.3);
+      border-color: #d9264b;
+      box-shadow: 0 0 22px rgba(185, 20, 52, 0.35);
     }
     .gift-card.opened {
-      background: rgba(255, 30, 70, 0.18);
-      border-color: #ff4d6d;
+      background: rgba(185, 20, 52, 0.22);
+      border-color: #e6395b;
     }
     .gift-step {
       font-size: 0.75rem;
@@ -331,23 +569,20 @@
     }
   </style>
 </head>
-<body>
+<body class="not-loaded">
 
   <!-- ================= PART 1: TAP-ADVANCE INTRO ================= -->
   <div id="part1">
-    <!-- Slide 1 -->
     <div class="scene active" id="sc1">
-      <div class="s1-title">Hey <span id="herName1" style="color:#dc2626;font-weight:600;">My Love</span> ✨</div>
+      <div class="s1-title">Hey <span id="herName1" style="color:#b01030;font-weight:600;">My Love</span> ✨</div>
       <div class="s1-sub">Wait a second... look at the clock. It's January 12!</div>
     </div>
 
-    <!-- Slide 2 -->
     <div class="scene" id="sc2">
       <div class="s1-title">It's your birthday!! 🎉</div>
       <div class="s1-sub">Even from India to Luton, I wouldn't miss 12:00 AM for the world.</div>
     </div>
 
-    <!-- Slide 3: Fake Message Box -->
     <div class="scene" id="sc3">
       <div class="chat-box">
         <div class="chat-text" id="typedMsg"></div>
@@ -357,39 +592,257 @@
       </div>
     </div>
 
-    <!-- Slide 4 -->
     <div class="scene" id="sc4">
       <div class="idea-line">That's what I was going to send.<br><br><strong>But then I stopped.</strong></div>
     </div>
 
-    <!-- Slide 5 -->
     <div class="scene" id="sc5">
       <div class="idea-line">I realised I wanted to do something <span class="highlight-blue">Special</span><br><br>Because <strong>You are Special :)</strong></div>
     </div>
 
-    <!-- Slide 6 -->
     <div class="scene" id="sc6">
-      <div class="big-so">SOOOOOOOOOO</div>
+      <div class="big-so">SO</div>
     </div>
 
-    <!-- Slide 7: Birthday Card + Balloons -->
     <div class="scene" id="sc7">
       <div class="bday-card">
         <div class="bday-date">12 JANUARY • 12:00 AM</div>
         <div class="bday-banner">Happy Birthday! ❤️</div>
-        <div class="bday-wish">May your year ahead be filled with endless smiles, warmth, and love. Tap to see what I coded for you...</div>
+        <div class="bday-wish">May your year ahead be filled with endless smiles, warmth, and love. Tap to see the flowers I made for you...</div>
       </div>
     </div>
 
     <div class="tap-hint-light" id="tapHint1">Tap anywhere to continue ✨</div>
   </div>
 
-  <!-- ================= PART 2: ASCII FLOWERS & RED HEART ================= -->
-  <div id="part2">
-    <canvas id="c"></canvas>
-    <div id="hud">
-      <div class="action-btn" id="nextBtn">Tap anywhere ❤️</div>
+  <!-- ================= PART 2A: CSS BLOSSOMING FLOWERS AT MAGICAL NIGHT ================= -->
+  <div id="flowerStage">
+
+  <div class="night"></div>
+  <div class="flowers">
+    <div class="flower flower--1">
+      <div class="flower__leafs flower__leafs--1">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__white-circle"></div>
+
+        <div class="flower__light flower__light--1"></div>
+        <div class="flower__light flower__light--2"></div>
+        <div class="flower__light flower__light--3"></div>
+        <div class="flower__light flower__light--4"></div>
+        <div class="flower__light flower__light--5"></div>
+        <div class="flower__light flower__light--6"></div>
+        <div class="flower__light flower__light--7"></div>
+        <div class="flower__light flower__light--8"></div>
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+        <div class="flower__line__leaf flower__line__leaf--3"></div>
+        <div class="flower__line__leaf flower__line__leaf--4"></div>
+        <div class="flower__line__leaf flower__line__leaf--5"></div>
+        <div class="flower__line__leaf flower__line__leaf--6"></div>
+      </div>
     </div>
+
+    <div class="flower flower--2">
+      <div class="flower__leafs flower__leafs--2">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__white-circle"></div>
+
+        <div class="flower__light flower__light--1"></div>
+        <div class="flower__light flower__light--2"></div>
+        <div class="flower__light flower__light--3"></div>
+        <div class="flower__light flower__light--4"></div>
+        <div class="flower__light flower__light--5"></div>
+        <div class="flower__light flower__light--6"></div>
+        <div class="flower__light flower__light--7"></div>
+        <div class="flower__light flower__light--8"></div>
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+        <div class="flower__line__leaf flower__line__leaf--3"></div>
+        <div class="flower__line__leaf flower__line__leaf--4"></div>
+      </div>
+    </div>
+
+    <div class="flower flower--3">
+      <div class="flower__leafs flower__leafs--3">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__white-circle"></div>
+
+        <div class="flower__light flower__light--1"></div>
+        <div class="flower__light flower__light--2"></div>
+        <div class="flower__light flower__light--3"></div>
+        <div class="flower__light flower__light--4"></div>
+        <div class="flower__light flower__light--5"></div>
+        <div class="flower__light flower__light--6"></div>
+        <div class="flower__light flower__light--7"></div>
+        <div class="flower__light flower__light--8"></div>
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+        <div class="flower__line__leaf flower__line__leaf--3"></div>
+        <div class="flower__line__leaf flower__line__leaf--4"></div>
+      </div>
+    </div>
+
+    <div class="grow-ans" style="--d:1.2s">
+      <div class="flower__g-long">
+        <div class="flower__g-long__top"></div>
+        <div class="flower__g-long__bottom"></div>
+      </div>
+    </div>
+
+    <div class="growing-grass">
+      <div class="flower__grass flower__grass--1">
+        <div class="flower__grass--top"></div>
+        <div class="flower__grass--bottom"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--1"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--2"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--3"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--4"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--5"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--6"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--7"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--8"></div>
+        <div class="flower__grass__overlay"></div>
+      </div>
+    </div>
+
+    <div class="growing-grass">
+      <div class="flower__grass flower__grass--2">
+        <div class="flower__grass--top"></div>
+        <div class="flower__grass--bottom"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--1"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--2"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--3"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--4"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--5"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--6"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--7"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--8"></div>
+        <div class="flower__grass__overlay"></div>
+      </div>
+    </div>
+
+    <div class="grow-ans" style="--d:2.4s">
+      <div class="flower__g-right flower__g-right--1">
+        <div class="leaf"></div>
+      </div>
+    </div>
+
+    <div class="grow-ans" style="--d:2.8s">
+      <div class="flower__g-right flower__g-right--2">
+        <div class="leaf"></div>
+      </div>
+    </div>
+
+    <div class="grow-ans" style="--d:2.8s">
+      <div class="flower__g-front">
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--1"><div class="flower__g-front__leaf"></div></div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--2"><div class="flower__g-front__leaf"></div></div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--3"><div class="flower__g-front__leaf"></div></div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--4"><div class="flower__g-front__leaf"></div></div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--5"><div class="flower__g-front__leaf"></div></div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--6"><div class="flower__g-front__leaf"></div></div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--7"><div class="flower__g-front__leaf"></div></div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--8"><div class="flower__g-front__leaf"></div></div>
+        <div class="flower__g-front__line"></div>
+      </div>
+    </div>
+
+    <div class="grow-ans" style="--d:3.2s">
+      <div class="flower__g-fr">
+        <div class="leaf"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--1"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--2"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--3"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--4"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--5"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--6"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--7"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--8"></div>
+      </div>
+    </div>
+
+    <div class="long-g long-g--0">
+      <div class="grow-ans" style="--d:3s"><div class="leaf leaf--0"></div></div>
+      <div class="grow-ans" style="--d:2.2s"><div class="leaf leaf--1"></div></div>
+      <div class="grow-ans" style="--d:3.4s"><div class="leaf leaf--2"></div></div>
+      <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div>
+    </div>
+
+    <div class="long-g long-g--1">
+      <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--0"></div></div>
+      <div class="grow-ans" style="--d:3.8s"><div class="leaf leaf--1"></div></div>
+      <div class="grow-ans" style="--d:4s"><div class="leaf leaf--2"></div></div>
+      <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--3"></div></div>
+    </div>
+
+    <div class="long-g long-g--2">
+      <div class="grow-ans" style="--d:4s"><div class="leaf leaf--0"></div></div>
+      <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div>
+      <div class="grow-ans" style="--d:4.4s"><div class="leaf leaf--2"></div></div>
+      <div class="grow-ans" style="--d:4.6s"><div class="leaf leaf--3"></div></div>
+    </div>
+
+    <div class="long-g long-g--3">
+      <div class="grow-ans" style="--d:4s"><div class="leaf leaf--0"></div></div>
+      <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div>
+      <div class="grow-ans" style="--d:3s"><div class="leaf leaf--2"></div></div>
+      <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div>
+    </div>
+
+    <div class="long-g long-g--4">
+      <div class="grow-ans" style="--d:4s"><div class="leaf leaf--0"></div></div>
+      <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div>
+      <div class="grow-ans" style="--d:3s"><div class="leaf leaf--2"></div></div>
+      <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div>
+    </div>
+
+    <div class="long-g long-g--5">
+      <div class="grow-ans" style="--d:4s"><div class="leaf leaf--0"></div></div>
+      <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div>
+      <div class="grow-ans" style="--d:3s"><div class="leaf leaf--2"></div></div>
+      <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div>
+    </div>
+
+    <div class="long-g long-g--6">
+      <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--0"></div></div>
+      <div class="grow-ans" style="--d:4.4s"><div class="leaf leaf--1"></div></div>
+      <div class="grow-ans" style="--d:4.6s"><div class="leaf leaf--2"></div></div>
+      <div class="grow-ans" style="--d:4.8s"><div class="leaf leaf--3"></div></div>
+    </div>
+
+    <div class="long-g long-g--7">
+      <div class="grow-ans" style="--d:3s"><div class="leaf leaf--0"></div></div>
+      <div class="grow-ans" style="--d:3.2s"><div class="leaf leaf--1"></div></div>
+      <div class="grow-ans" style="--d:3.5s"><div class="leaf leaf--2"></div></div>
+      <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div>
+    </div>
+  </div>
+
+  </div>
+
+  <!-- ================= PART 2B: SOLID BUGATTI / BURGUNDY HEART ================= -->
+  <div id="heartStage">
+    <canvas id="c"></canvas>
+  </div>
+
+  <!-- Bottom Prompt Pill -->
+  <div id="hud">
+    <div class="action-btn" id="nextBtn">Tap anywhere for my heart ❤️</div>
   </div>
 
   <!-- ================= PART 3: OPEN GIFTS ONE BY ONE ================= -->
@@ -431,14 +884,13 @@
     let currentSlide = 1;
     const totalSlides = 7;
     let typerInterval = null;
-    let part1Finished = false;
+    let currentPhase = 'intro'; // 'intro' -> 'flowers' -> 'heart' -> 'gifts'
 
     function showScene(num) {
       document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
       const el = document.getElementById('sc' + num);
       if (el) el.classList.add('active');
 
-      // Slide 3: Typing effect
       if (num === 3) {
         const msg = "Happy birthday to you!! Yeee! Many many happy returns of the day blah blah...";
         const target = document.getElementById('typedMsg');
@@ -455,15 +907,14 @@
         }, 30);
       }
 
-      // Slide 7: Balloons
       if (num === 7) {
         spawnBalloons();
-        document.getElementById('tapHint1').textContent = "Tap anywhere 🌸";
+        document.getElementById('tapHint1').textContent = "Tap anywhere for your flowers 🌸";
       }
     }
 
     function spawnBalloons() {
-      const colors = ['#ef4444', '#dc2626', '#fb7185', '#f43f5e', '#fbbf24', '#ff4d6d'];
+      const colors = ['#b01030', '#8b0a24', '#d9264b', '#f43f5e', '#fbbf24', '#9e1430'];
       for (let i = 0; i < 24; i++) {
         setTimeout(() => {
           const b = document.createElement('div');
@@ -477,30 +928,50 @@
       }
     }
 
-    function handlePart1Tap() {
-      if (part1Finished) return;
+    // Slide 1..7 -> CSS Blossoming Flowers
+    document.getElementById('part1').addEventListener('click', () => {
+      if (currentPhase !== 'intro') return;
       if (currentSlide < totalSlides) {
         currentSlide++;
         showScene(currentSlide);
       } else {
-        part1Finished = true;
+        currentPhase = 'flowers';
         document.getElementById('part1').classList.add('fade-out');
-        document.getElementById('part2').classList.add('active');
-        startAsciiCanvas();
+        document.getElementById('hud').classList.add('visible');
+        document.getElementById('nextBtn').textContent = "Tap anywhere for my heart ❤️";
+        // Trigger the CSS flower bloom animation right when this slide opens!
+        setTimeout(() => {
+          document.body.classList.remove('not-loaded');
+        }, 250);
       }
-    }
+    });
 
-    const part1El = document.getElementById('part1');
-    part1El.addEventListener('click', handlePart1Tap);
+    // CSS Flowers -> Solid Bugatti Burgundy Red Heart
+    document.getElementById('flowerStage').addEventListener('click', () => {
+      if (currentPhase !== 'flowers') return;
+      currentPhase = 'heart';
+      document.getElementById('flowerStage').classList.add('fade-out');
+      document.getElementById('heartStage').classList.add('active');
+      document.getElementById('nextBtn').textContent = "Tap anywhere to open your gifts 🎁";
+      startHeartCanvas();
+    });
 
-    // --- PART 2: ASCII FLOWERS -> CLASSIC RED HEART -> OPEN GIFTS ---
+    // Heart -> Sequential Gift Reveal
+    document.getElementById('heartStage').addEventListener('click', () => {
+      if (currentPhase !== 'heart') return;
+      currentPhase = 'gifts';
+      document.getElementById('giftOverlay').classList.add('show');
+      document.getElementById('hud').classList.remove('visible');
+    });
+
+    // =========================================================================
+    // PART 2B: SOLID BUGATTI / BURGUNDY RED HEART WITH SLOW-MOVING WORDS
+    // =========================================================================
     const canvas = document.getElementById('c');
     const ctx = canvas.getContext('2d');
-    const nextBtn = document.getElementById('nextBtn');
-    const part2El = document.getElementById('part2');
-
     let W, H;
-    const GLYPHS = " .:-=+*#%@01♥";
+    const TAU = Math.PI * 2;
+    const CHARS = " .:-=+*#%@01♥";
     const PHRASES = [
       "I love you", "Ti amo", "Ami tomake bhalobashi",
       "Wo ai ni", "Seni seviyorum", "Je t'aime", "Te amo",
@@ -508,130 +979,66 @@
       "Happy Birthday ❤️"
     ];
 
-    let stage = 0; // 0 = Flowers, 1 = Red Heart + Inside Words, 2 = Gift Overlay
-    let particles = [];
+    let heartParticles = [];
     let heartWords = [];
-    let animStarted = false;
-    let heartRadius = 150;
+    let heartStarted = false;
 
-    function resize() {
-      W = canvas.width = window.innerWidth;
-      H = canvas.height = window.innerHeight;
-      heartRadius = Math.min(W * 0.44, H * 0.34);
-    }
-    window.addEventListener('resize', resize);
-    resize();
-
-    // Parametric Heart Curve (Classic, clean, symmetrical silhouette)
-    // x(t) = 16 sin^3(t)
-    // y(t) = 13 cos(t) - 5 cos(2t) - 2 cos(3t) - cos(4t)
     function heartXY(t, scale) {
       const x = 16 * Math.pow(Math.sin(t), 3);
       const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
-      return {
-        x: (x / 16) * scale,
-        y: (y / 16) * scale
-      };
+      return { x: (x / 16) * scale, y: ((y + 1.8) / 16) * scale };
     }
 
-    function getFlowerPoints() {
-      const pts = [];
-      const centers = [
-        { x: W * 0.5, y: H * 0.35, r: Math.min(W, H) * 0.16, petals: 6, rot: 0.2 },
-        { x: W * 0.33, y: H * 0.52, r: Math.min(W, H) * 0.13, petals: 6, rot: 0.8 },
-        { x: W * 0.67, y: H * 0.50, r: Math.min(W, H) * 0.13, petals: 6, rot: -0.5 }
-      ];
-
-      centers.forEach(c => {
-        for (let sy = c.y; sy < H * 0.80; sy += 8) {
-          const bend = Math.sin((sy - c.y) * 0.015) * 14;
-          pts.push({ tx: c.x + bend, ty: sy, shade: 0.65, color: '#4ade80' });
-        }
-      });
-
-      centers.forEach(c => {
-        for (let a = 0; a < Math.PI * 2; a += 0.045) {
-          const petalShape = Math.abs(Math.cos((a + c.rot) * (c.petals / 2)));
-          const maxR = c.r * (0.25 + 0.75 * Math.pow(petalShape, 0.7));
-          for (let rad = 6; rad <= maxR; rad += 8) {
-            const ratio = rad / maxR;
-            pts.push({
-              tx: c.x + Math.cos(a) * rad,
-              ty: c.y + Math.sin(a) * rad,
-              shade: 1 - ratio * 0.4,
-              color: ratio < 0.28 ? '#fde047' : (ratio < 0.65 ? '#f87171' : '#dc2626')
-            });
-          }
-        }
-      });
-      return pts;
+    function traceHeartPath(cx, cy, scale) {
+      ctx.beginPath();
+      for (let t = 0; t <= TAU + 0.04; t += 0.03) {
+        const bp = heartXY(t, scale);
+        if (t === 0) ctx.moveTo(cx + bp.x, cy + bp.y);
+        else ctx.lineTo(cx + bp.x, cy + bp.y);
+      }
+      ctx.closePath();
     }
 
-    function getHeartPoints() {
-      const pts = [];
+    function initBurgundyHeart() {
       const cx = W / 2;
       const cy = H / 2 - 14;
-      const maxScale = Math.min(W * 0.44, H * 0.34);
+      const maxScale = Math.min(W * 0.44, H * 0.33);
 
-      // Fill concentric parametric heart rings so the outer boundary is crisp and classic
-      const rings = 22;
-      for (let r = 1; r <= rings; r++) {
-        const frac = r / rings;
-        const scale = maxScale * frac;
-        const step = Math.max(0.035, 0.16 / frac);
-        for (let t = 0; t < Math.PI * 2; t += step) {
-          const p = heartXY(t, scale);
-          // 3D pillow shading: brighter near center-top-left, deeper crimson at outer rim
-          const shade = Math.max(0.25, 1 - Math.pow(frac, 1.6) * 0.65);
-          pts.push({
-            tx: cx + p.x,
-            ty: cy + p.y,
-            shade: shade,
-            isRim: r >= rings - 1,
-            color: null
-          });
+      const targets = [];
+      const spacing = 8;
+      for (let gy = -maxScale * 1.15; gy <= maxScale * 1.15; gy += spacing) {
+        for (let gx = -maxScale * 1.15; gx <= maxScale * 1.15; gx += spacing) {
+          const nx = gx / maxScale;
+          const ny = -(gy / maxScale) + 0.11;
+          const eq = Math.pow(nx * nx + ny * ny - 1, 3) - nx * nx * Math.pow(ny, 3);
+          if (eq <= -0.015) {
+            const distFromCenter = Math.min(1, Math.hypot(nx, ny));
+            const shade = Math.max(0.2, 1 - Math.pow(distFromCenter, 1.5) * 0.55);
+            targets.push({ tx: cx + gx, ty: cy + gy, shade });
+          }
         }
       }
-      return pts;
-    }
 
-    function initParticles(targets) {
-      const count = Math.max(particles.length, targets.length);
-      const next = [];
-      for (let i = 0; i < count; i++) {
-        const t = targets[i % targets.length];
-        const prev = particles[i] || {
-          x: W / 2 + (Math.random() - 0.5) * W,
-          y: H / 2 + (Math.random() - 0.5) * H
-        };
-        next.push({
-          x: prev.x,
-          y: prev.y,
-          tx: t.tx,
-          ty: t.ty,
-          shade: t.shade,
-          isRim: t.isRim || false,
-          color: t.color || null,
-          char: GLYPHS[Math.floor(Math.random() * GLYPHS.length)]
-        });
-      }
-      particles = next;
-    }
+      heartParticles = targets.map(t => ({
+        x: W / 2 + (Math.random() - 0.5) * W * 0.7,
+        y: H / 2 + (Math.random() - 0.5) * H * 0.7,
+        tx: t.tx,
+        ty: t.ty,
+        shade: t.shade,
+        char: CHARS[Math.floor(t.shade * (CHARS.length - 1))]
+      }));
 
-    function initInsideHeartWords() {
       heartWords = [];
-      // Place words along concentric scaled heart paths strictly INSIDE (frac 0.28 to 0.72)
-      // so they orbit smoothly inside the heart's exact curve and never cross outside
-      const orbits = [0.34, 0.50, 0.66];
+      const orbits = [0.35, 0.52, 0.68];
       let idx = 0;
       orbits.forEach((frac, oIdx) => {
-        const countOnOrbit = oIdx === 0 ? 4 : (oIdx === 1 ? 6 : 8);
+        const countOnOrbit = oIdx === 0 ? 3 : (oIdx === 1 ? 5 : 6);
         for (let i = 0; i < countOnOrbit; i++) {
           heartWords.push({
             text: PHRASES[idx % PHRASES.length],
-            t: (i / countOnOrbit) * Math.PI * 2,
-            frac: frac,
-            speed: (oIdx % 2 === 0 ? 1 : -1) * (0.28 + oIdx * 0.05),
+            t: (i / countOnOrbit) * TAU,
+            frac,
+            speed: (oIdx % 2 === 0 ? 1 : -1) * (0.09 + oIdx * 0.02),
             alpha: 0
           });
           idx++;
@@ -639,113 +1046,104 @@
       });
     }
 
-    part2El.addEventListener('click', () => {
-      if (stage === 0) {
-        stage = 1;
-        initParticles(getHeartPoints());
-        initInsideHeartWords();
-        nextBtn.textContent = "Tap anywhere 🎁";
-      } else if (stage === 1) {
-        stage = 2;
-        document.getElementById('giftOverlay').classList.add('show');
-        nextBtn.style.display = 'none';
-      }
-    });
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+      if (heartStarted) initBurgundyHeart();
+    }
+    window.addEventListener('resize', resize);
+    resize();
 
-    function startAsciiCanvas() {
-      if (animStarted) return;
-      animStarted = true;
-      initParticles(getFlowerPoints());
+    function startHeartCanvas() {
+      if (heartStarted) return;
+      heartStarted = true;
+      initBurgundyHeart();
       let last = performance.now();
 
       function loop(now) {
         const dt = Math.min(0.05, (now - last) / 1000);
         last = now;
 
-        ctx.fillStyle = 'rgba(6, 2, 4, 0.30)';
+        ctx.fillStyle = '#070204';
         ctx.fillRect(0, 0, W, H);
 
-        // Subtle red matrix background
         ctx.font = '10px monospace';
-        ctx.fillStyle = 'rgba(235, 25, 45, 0.14)';
+        ctx.fillStyle = 'rgba(155, 16, 44, 0.16)';
         for (let i = 0; i < 16; i++) {
-          const rx = ((Math.sin(now * 0.001 + i * 7) + 1) * 0.5) * W;
-          const ry = ((now * 0.06 + i * 97) % H);
-          ctx.fillText(GLYPHS[(i + Math.floor(now / 120)) % GLYPHS.length], rx, ry);
+          const rx = ((Math.sin(now * 0.0007 + i * 7) + 1) * 0.5) * W;
+          const ry = ((now * 0.045 + i * 97) % H);
+          ctx.fillText(CHARS[(i + Math.floor(now / 160)) % CHARS.length], rx, ry);
         }
 
-        const beat = stage >= 1 ? 1 + Math.pow(Math.sin(now * 0.0045), 8) * 0.07 : 1;
+        const beat = 1 + Math.pow(Math.sin(now * 0.0038), 8) * 0.055;
         const cx = W / 2;
         const cy = H / 2 - 14;
-        const maxScale = Math.min(W * 0.44, H * 0.34);
+        const maxScale = Math.min(W * 0.44, H * 0.33);
 
-        ctx.font = 'bold 10px monospace';
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          const targetX = stage >= 1 ? cx + (p.tx - cx) * beat : p.tx + Math.sin(now * 0.002 + i) * 2;
-          const targetY = stage >= 1 ? cy + (p.ty - cy) * beat : p.ty + Math.cos(now * 0.002 + i) * 2;
+        ctx.save();
+        traceHeartPath(cx, cy, maxScale * beat);
 
-          p.x += (targetX - p.x) * 0.09;
-          p.y += (targetY - p.y) * 0.09;
+        const heartGrad = ctx.createRadialGradient(
+          cx - maxScale * 0.22, cy - maxScale * 0.22, maxScale * 0.08,
+          cx, cy, maxScale * 1.15 * beat
+        );
+        heartGrad.addColorStop(0, '#b81434');
+        heartGrad.addColorStop(0.55, '#820922');
+        heartGrad.addColorStop(1, '#4a0412');
 
-          if (Math.random() < 0.04) {
-            p.char = GLYPHS[Math.floor(p.shade * (GLYPHS.length - 1))];
+        ctx.shadowColor = 'rgba(184, 20, 52, 0.55)';
+        ctx.shadowBlur = 28;
+        ctx.fillStyle = heartGrad;
+        ctx.fill();
+
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = 'rgba(215, 42, 76, 0.75)';
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.font = 'bold 9px monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        for (let i = 0; i < heartParticles.length; i++) {
+          const p = heartParticles[i];
+          const targetX = cx + (p.tx - cx) * beat;
+          const targetY = cy + (p.ty - cy) * beat;
+
+          p.x += (targetX - p.x) * 0.1;
+          p.y += (targetY - p.y) * 0.1;
+
+          if (Math.random() < 0.03) {
+            p.char = CHARS[Math.floor(p.shade * (CHARS.length - 1))];
           }
 
-          if (stage === 0 && p.color) {
-            ctx.fillStyle = p.color;
-          } else {
-            // Pure rich crimson / ruby red palette
-            const r = Math.floor(155 + p.shade * 100);
-            const g = p.isRim ? 28 : Math.floor(12 + p.shade * 26);
-            const b = p.isRim ? 42 : Math.floor(18 + p.shade * 34);
-            ctx.fillStyle = `rgb(${r}, ${g}, ${b})`;
-          }
+          const r = Math.floor(135 + p.shade * 75);
+          const g = Math.floor(10 + p.shade * 18);
+          const b = Math.floor(28 + p.shade * 34);
+          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, 0.52)`;
           ctx.fillText(p.char, p.x, p.y);
         }
 
-        // Top caption during flower stage
-        if (stage === 0) {
-          ctx.save();
-          ctx.textAlign = 'center';
-          ctx.fillStyle = '#ffdce2';
-          ctx.font = 'bold 14px monospace';
-          ctx.fillText("Who needs flowers when I can code them for you? 🌸", cx, 46);
-          ctx.restore();
-        }
+        ctx.save();
+        traceHeartPath(cx, cy, maxScale * 0.94 * beat);
+        ctx.clip();
 
-        // Stage 1+: Words orbiting STRICTLY INSIDE the parametric heart curve
-        if (stage >= 1) {
-          ctx.save();
-          // Clip region to the exact parametric heart boundary so nothing ever spills outside
-          ctx.beginPath();
-          for (let t = 0; t <= Math.PI * 2 + 0.05; t += 0.04) {
-            const bp = heartXY(t, maxScale * 0.94 * beat);
-            if (t === 0) ctx.moveTo(cx + bp.x, cy + bp.y);
-            else ctx.lineTo(cx + bp.x, cy + bp.y);
-          }
-          ctx.closePath();
-          ctx.clip();
+        ctx.font = '600 10.5px monospace';
+        ctx.textAlign = 'center';
+        heartWords.forEach(w => {
+          w.alpha = Math.min(0.92, w.alpha + dt * 0.5);
+          w.t += dt * w.speed;
+          const pos = heartXY(w.t, maxScale * w.frac * beat);
+          ctx.fillStyle = `rgba(255, 228, 234, ${w.alpha})`;
+          ctx.fillText(w.text, cx + pos.x, cy + pos.y);
+        });
 
-          ctx.font = 'bold 10.5px monospace';
-          ctx.textAlign = 'center';
-          heartWords.forEach(w => {
-            w.alpha = Math.min(0.95, w.alpha + dt * 0.65);
-            w.t += dt * w.speed;
-            const pos = heartXY(w.t, maxScale * w.frac * beat);
-            ctx.fillStyle = `rgba(255, 235, 238, ${w.alpha})`;
-            ctx.fillText(w.text, cx + pos.x, cy + pos.y);
-          });
-
-          // Center glowing title inside the heart
-          ctx.shadowColor = '#990011';
-          ctx.shadowBlur = 14;
-          ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 21px monospace';
-          ctx.fillText('Happy Birthday', cx, cy - 6);
-          ctx.fillText('I Love You ❤️', cx, cy + 20);
-          ctx.restore();
-        }
+        ctx.shadowColor = '#3a020d';
+        ctx.shadowBlur = 12;
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 21px monospace';
+        ctx.fillText('Happy Birthday', cx, cy - 8);
+        ctx.fillText('I Love You ❤️', cx, cy + 18);
+        ctx.restore();
 
         requestAnimationFrame(loop);
       }
