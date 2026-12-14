@@ -855,19 +855,19 @@
     <div class="gift-stack">
       <div class="gift-card unlocked" id="g1" onclick="openGift(1)">
         <div class="gift-step">Gift #1 • Tap to Reveal</div>
-        <div class="gift-title"><span>✉️ First: The Handwritten Letter</span><span id="g1-icon">🔒</span></div>
+        <div class="gift-title"><span>✉️ First: A Letter</span><span id="g1-icon">🔒</span></div>
         <div class="gift-desc">Read every word slowly first—written straight from my heart in India all the way to you in Luton.</div>
       </div>
 
       <div class="gift-card locked" id="g2" onclick="openGift(2)">
         <div class="gift-step">Gift #2 • Unlocks After #1</div>
-        <div class="gift-title"><span>✨ Second: The Bangles</span><span id="g2-icon">🔒</span></div>
-        <div class="gift-desc">Put them on right now while I'm watching! Every time you look at your wrists, remember I'm right beside you.</div>
+        <div class="gift-title"><span>✨ Second: The Box I </span><span id="g2-icon">🔒</span></div>
+        <div class="gift-desc">Put them on right now while I'm watching! </div>
       </div>
 
       <div class="gift-card locked" id="g3" onclick="openGift(3)">
         <div class="gift-step">Gift #3 • Unlocks After #2</div>
-        <div class="gift-title"><span>💎 Third: The Nose Pin</span><span id="g3-icon">🔒</span></div>
+        <div class="gift-title"><span>💎 Third: The Box ❤️ </span><span id="g3-icon">🔒</span></div>
         <div class="gift-desc">A tiny sparkle picked just for you. Happy Birthday, my love—I can't wait to see you wear it! ❤️</div>
       </div>
     </div>
@@ -876,7 +876,7 @@
   <script>
     // ==========================================
     // CUSTOMIZE HER NAME HERE:
-    const HER_NAME = "My Love";
+    const HER_NAME = "Di Moni";
     // ==========================================
     document.getElementById('herName1').textContent = HER_NAME;
 
@@ -909,7 +909,7 @@
 
       if (num === 7) {
         spawnBalloons();
-        document.getElementById('tapHint1').textContent = "Tap anywhere for your flowers 🌸";
+        document.getElementById('tapHint1').textContent = "Tap anywhere 🌸";
       }
     }
 
@@ -938,7 +938,7 @@
         currentPhase = 'flowers';
         document.getElementById('part1').classList.add('fade-out');
         document.getElementById('hud').classList.add('visible');
-        document.getElementById('nextBtn').textContent = "Tap anywhere for my heart ❤️";
+        document.getElementById('nextBtn').textContent = "Tap anywhere ❤️";
         // Trigger the CSS flower bloom animation right when this slide opens!
         setTimeout(() => {
           document.body.classList.remove('not-loaded');
