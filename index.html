@@ -716,7 +716,7 @@
   <!-- ================= PART 1: TAP-ADVANCE INTRO ================= -->
   <div id="part1">
     <div class="scene active" id="sc1">
-      <div class="s1-title">  <span id="herName1" style="color:#b01030;font-weight:600;">Di Moni</span> ✨</div>
+      <div class="s1-title"><span id="herName1" style="color:#b01030;font-weight:600;">Moni Chellamaaaa</span> ✨</div>
       <div class="s1-sub">Wait a second... look at the clock. It's January 12!</div>
     </div>
 
@@ -1023,7 +1023,7 @@
   <script>
     // ==========================================
     // 1. CUSTOMIZE HER NAME HERE:
-    const HER_NAME = "Moni Chellamaaaa;
+    const HER_NAME = "Moni Chellamaaaa";
 
     // 2. ADD YOUR PHOTOS HERE (Upload photo1.jpg, photo2.jpg, etc. to your GitHub repo):
     const PHOTOS = [
@@ -1032,10 +1032,9 @@
       { src: "photo3.jpg", caption: "Counting down to seeing you again 🥰" },
       { src: "photo4.jpg", caption: "Happy Birthday, my love 🎂" },
       { src: "photo5.jpg", caption: "Every day is brighter with you 🌸" },
-      { src: "photo6.jpg", caption: "Forever & always 💫" }
-      { src: "photo5.jpg", caption: "Every day is brighter with you 🌸" },
-      { src: "photo6.jpg", caption: "Forever & always 💫" }
-      
+      { src: "photo6.jpg", caption: "Forever & always 💫" },
+      { src: "photo7.jpg", caption: "My favorite person in the world 💕" },
+      { src: "photo8.jpg", caption: "Here's to many more birthdays together 🥂" }
     ];
     // ==========================================
 
@@ -1116,7 +1115,6 @@
       }
     }
 
-    // Bind tap/click cleanly on every stage AND on the bottom pill button
     document.getElementById('part1').addEventListener('click', advancePhase);
     document.getElementById('flowerStage').addEventListener('click', advancePhase);
     document.getElementById('heartStage').addEventListener('click', advancePhase);
@@ -1308,7 +1306,7 @@
       requestAnimationFrame(loop);
     }
 
-    // --- PART 3: SEQUENTIAL GIFT UNLOCKING (Reliable Event Listeners) ---
+    // --- PART 3: SEQUENTIAL GIFT UNLOCKING ---
     let unlockedStep = 1;
     function openGift(num) {
       if (num > unlockedStep) return;
@@ -1341,7 +1339,7 @@
     function buildPhotoWall() {
       const grid = document.getElementById('polaroidGrid');
       grid.innerHTML = "";
-      const rotations = [-2.5, 2, -1.5, 2.8, -2, 1.8];
+      const rotations = [-2.5, 2, -1.5, 2.8, -2, 1.8, -2.2, 2.4];
 
       PHOTOS.forEach((item, idx) => {
         const card = document.createElement('div');
