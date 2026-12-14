@@ -1,3 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday ❤️ Jan 12</title>
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #fff;
+      font-family: 'Work Sans', sans-serif;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ================= PART 1: TAP-ADVANCE INTRO ================= */
+    #part1 {
+      position: fixed;
+      inset: 0;
+      background: #ffffff;
+      color: #222;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      z-index: 20;
+      cursor: pointer;
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    #part1.fade-out {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.04);
+    }
+
+    .scene {
+      position: absolute;
+      max-width: 540px;
+      width: 90%;
+      opacity: 0;
+      transform: translateY(18px) scale(0.97);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      pointer-events: none;
+    }
+    .scene.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .s1-title { font-size: 2.3rem; font-weight: 400; margin-bottom: 10px; }
+    .s1-sub { font-size: 1.15rem; color: #666; line-height: 1.45; }
+
+    /* Fake chat box */
+    .chat-box {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 18px;
+      text-align: left;
+      background: #fafafa;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    }
+    .chat-text {
+      font-size: 1.05rem;
+      color: #333;
+      min-height: 54px;
+      line-height: 1.5;
+    }
+    .chat-footer {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 12px;
+    }
+    .fake-send {
+      background: #15a1ed;
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, background 0.2s;
+    }
+    .fake-send.pressed {
+      transform: scale(0.9);
+      background: #0d7ec0;
+    }
+
+    .idea-line {
+      font-size: 1.45rem;
+      font-weight: 400;
+      line-height: 1.5;
+      color: #222;
+    }
+    .highlight-blue {
+      background: #15a1ed;
+      color: #fff;
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .big-so {
+      font-size: 5rem;
+      font-weight: 700;
+      letter-spacing: 8px;
+      color: #111;
+    }
+
+    /* Polaroid / Birthday Card frame */
+    .bday-card {
+      background: #fff;
+      padding: 20px 20px 26px;
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(225, 29, 72, 0.2);
+      border: 1px solid #ffe4e6;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+    .bday-banner {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.85rem;
+      color: #dc2626;
+      margin-bottom: 8px;
+    }
+    .bday-date {
+      display: inline-block;
+      background: #fee2e2;
+      color: #b91c1c;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .bday-wish {
+      font-size: 1rem;
+      color: #444;
+      line-height: 1.5;
+    }
+
+    .tap-hint-light {
+      position: fixed;
+      bottom: 28px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 0.88rem;
+      color: #888;
+      letter-spacing: 0.4px;
+      animation: pulse 2s infinite;
+      pointer-events: none;
+    }
+
+    /* Floating balloons */
+    .balloon {
+      position: fixed;
+      bottom: -80px;
+      width: 38px;
+      height: 46px;
+      border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+      opacity: 0.88;
+      z-index: 25;
+      pointer-events: none;
+      animation: floatUp linear forwards;
+    }
+    .balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -18px;
+      left: 50%;
+      width: 1px;
+      height: 18px;
+      background: rgba(0,0,0,0.25);
+    }
+    @keyframes floatUp {
+      to { transform: translateY(-120vh) rotate(12deg); }
+    }
+
+    /* ================= PART 2 & 3: ASCII FLOWERS, RED HEART & GIFTS ================= */
+    #part2 {
+      position: fixed;
+      inset: 0;
+      background: #060204;
+      color: #ff3b5c;
+      font-family: 'JetBrains Mono', monospace;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1s ease;
+      z-index: 10;
+      cursor: pointer;
+    }
+    #part2.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    canvas {
+      display: block;
+      position: absolute;
+      inset: 0;
+    }
+
+    /* Bottom Action Pill */
+    #hud {
+      position: fixed;
+      bottom: 26px;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+      pointer-events: none;
+    }
+    .action-btn {
+      background: rgba(220, 20, 50, 0.24);
+      border: 1px solid rgba(255, 75, 95, 0.55);
+      color: #ffdce2;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 0 22px rgba(235, 20, 50, 0.35);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* ================= PART 3: OPEN GIFTS ONE BY ONE MODAL ================= */
+    #giftOverlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 2, 4, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 40;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      font-family: 'Work Sans', sans-serif;
+    }
+    #giftOverlay.show {
+      display: flex;
+      animation: fadeIn 0.5s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .gift-header {
+      color: #fff;
+      margin-bottom: 18px;
+      max-width: 380px;
+    }
+    .gift-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      color: #ff4d6d;
+      margin-bottom: 6px;
+    }
+    .gift-header p {
+      font-size: 0.95rem;
+      color: #ebd8dc;
+      line-height: 1.45;
+    }
+
+    .gift-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 360px;
+    }
+    .gift-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 77, 109, 0.35);
+      border-radius: 16px;
+      padding: 15px 18px;
+      color: #fff;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .gift-card.locked {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .gift-card.unlocked {
+      border-color: #ff2a55;
+      box-shadow: 0 0 22px rgba(255, 30, 70, 0.3);
+    }
+    .gift-card.opened {
+      background: rgba(255, 30, 70, 0.18);
+      border-color: #ff4d6d;
+    }
+    .gift-step {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #ff6b86;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .gift-title {
+      font-size: 1.08rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .gift-desc {
+      font-size: 0.88rem;
+      color: #f8e4e8;
+      margin-top: 8px;
+      line-height: 1.45;
+      display: none;
+    }
+    .gift-card.opened .gift-desc {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= PART 1: TAP-ADVANCE INTRO ================= -->
+  <div id="part1">
+    <!-- Slide 1 -->
+    <div class="scene active" id="sc1">
+      <div class="s1-title">Hey <span id="herName1" style="color:#dc2626;font-weight:600;">My Love</span> ✨</div>
+      <div class="s1-sub">Wait a second... look at the clock. It's January 12!</div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="scene" id="sc2">
+      <div class="s1-title">It's your birthday!! 🎉</div>
+      <div class="s1-sub">Even from India to Luton, I wouldn't miss 12:00 AM for the world.</div>
+    </div>
+
+    <!-- Slide 3: Fake Message Box -->
+    <div class="scene" id="sc3">
+      <div class="chat-box">
+        <div class="chat-text" id="typedMsg"></div>
+        <div class="chat-footer">
+          <button class="fake-send" id="sendBtn">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="scene" id="sc4">
+      <div class="idea-line">That's what I was going to send.<br><br><strong>But then I stopped.</strong></div>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="scene" id="sc5">
+      <div class="idea-line">I realised I wanted to do something <span class="highlight-blue">Special</span><br><br>Because <strong>You are Special :)</strong></div>
+    </div>
+
+    <!-- Slide 6 -->
+    <div class="scene" id="sc6">
+      <div class="big-so">SO</div>
+    </div>
+
+    <!-- Slide 7: Birthday Card + Balloons -->
+    <div class="scene" id="sc7">
+      <div class="bday-card">
+        <div class="bday-date">12 JANUARY • 12:00 AM</div>
+        <div class="bday-banner">Happy Birthday! ❤️</div>
+        <div class="bday-wish">May your year ahead be filled with endless smiles, warmth, and love. Tap to see what I coded for you...</div>
+      </div>
+    </div>
+
+    <div class="tap-hint-light" id="tapHint1">Tap anywhere to continue ✨</div>
+  </div>
+
+  <!-- ================= PART 2: ASCII FLOWERS & RED HEART ================= -->
+  <div id="part2">
+    <canvas id="c"></canvas>
     <div id="hud">
       <div class="action-btn" id="nextBtn">Tap anywhere to turn flowers into my heart ❤️</div>
     </div>
