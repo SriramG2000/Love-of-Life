@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Happy Birthday ❤️ Jan 12</title>
-  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,600;1,600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,600&family=Caveat:wght@600&display=swap" rel="stylesheet">
   <style>
     *, *::after, *::before {
       padding: 0;
@@ -20,11 +20,148 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background-color: var(--dark-color);
+      background-color: #050508;
       font-family: 'Work Sans', sans-serif;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
+    }
+
+    /* ================= PART 0: UK MIDNIGHT COUNTDOWN GATE ================= */
+    #countdownGate {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #111118 0%, #050508 80%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      z-index: 100;
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    #countdownGate.unlocked {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.03);
+    }
+
+    .cd-top-label {
+      font-family: 'Work Sans', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #ffffff;
+      opacity: 0.9;
+      margin-bottom: 22px;
+    }
+
+    .cd-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .cd-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cd-digits {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 12px 10px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Down-to-Up Rolling Digit Slot */
+    .digit-slot {
+      position: relative;
+      width: 28px;
+      height: 52px;
+      overflow: hidden;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 52px;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .digit-slot span {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 52px;
+      display: block;
+      will-change: transform, opacity;
+    }
+
+    .digit-slot span.curr {
+      transform: translateY(0%);
+      opacity: 1;
+    }
+
+    /* Old digit exits UPWARD */
+    .digit-slot span.exit-up {
+      animation: slideUpOut 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* New digit enters FROM BOTTOM TO TOP (down to up) */
+    .digit-slot span.enter-from-down {
+      animation: slideUpIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes slideUpOut {
+      0%   { transform: translateY(0%); opacity: 1; }
+      100% { transform: translateY(-100%); opacity: 0; }
+    }
+
+    @keyframes slideUpIn {
+      0%   { transform: translateY(100%); opacity: 0; }
+      100% { transform: translateY(0%); opacity: 1; }
+    }
+
+    .cd-sep {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 2rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.55);
+      padding-bottom: 20px;
+    }
+
+    .cd-unit-name {
+      margin-top: 8px;
+      font-size: 0.72rem;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.65);
+      font-weight: 600;
+    }
+
+    .cd-sub {
+      margin-top: 28px;
+      font-size: 0.82rem;
+      letter-spacing: 0.8px;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    @media (max-width: 420px) {
+      .digit-slot { width: 22px; height: 42px; font-size: 1.95rem; line-height: 42px; }
+      .digit-slot span { height: 42px; }
+      .cd-digits { padding: 10px 7px; border-radius: 10px; }
+      .cd-row { gap: 6px; }
+      .cd-sep { font-size: 1.5rem; }
     }
 
     /* ================= PART 1: TAP-ADVANCE INTRO ================= */
@@ -713,6 +850,54 @@
 </head>
 <body class="not-loaded">
 
+  <!-- ================= PART 0: UK MIDNIGHT COUNTDOWN GATE ================= -->
+  <div id="countdownGate">
+    <div class="cd-top-label" id="timeToGoLabel">Time to go</div>
+
+    <div class="cd-row">
+      <!-- Days Unit (hidden automatically on the last day when < 24h left) -->
+      <div class="cd-unit" id="unit-days">
+        <div class="cd-digits">
+          <div class="digit-slot" id="d0"><span class="curr">0</span></div>
+          <div class="digit-slot" id="d1"><span class="curr">0</span></div>
+        </div>
+        <div class="cd-unit-name">Days</div>
+      </div>
+      <div class="cd-sep" id="sep-days">:</div>
+
+      <!-- Hours Unit -->
+      <div class="cd-unit" id="unit-hours">
+        <div class="cd-digits">
+          <div class="digit-slot" id="h0"><span class="curr">0</span></div>
+          <div class="digit-slot" id="h1"><span class="curr">0</span></div>
+        </div>
+        <div class="cd-unit-name">Hours</div>
+      </div>
+      <div class="cd-sep">:</div>
+
+      <!-- Minutes Unit -->
+      <div class="cd-unit" id="unit-mins">
+        <div class="cd-digits">
+          <div class="digit-slot" id="m0"><span class="curr">0</span></div>
+          <div class="digit-slot" id="m1"><span class="curr">0</span></div>
+        </div>
+        <div class="cd-unit-name">Mins</div>
+      </div>
+      <div class="cd-sep">:</div>
+
+      <!-- Seconds Unit -->
+      <div class="cd-unit" id="unit-secs">
+        <div class="cd-digits">
+          <div class="digit-slot" id="s0"><span class="curr">0</span></div>
+          <div class="digit-slot" id="s1"><span class="curr">0</span></div>
+        </div>
+        <div class="cd-unit-name">Secs</div>
+      </div>
+    </div>
+
+    <div class="cd-sub">12 Jan • 12:00 AM UK Time</div>
+  </div>
+
   <!-- ================= PART 1: TAP-ADVANCE INTRO ================= -->
   <div id="part1">
     <div class="scene active" id="sc1">
@@ -965,7 +1150,7 @@
     <canvas id="c"></canvas>
   </div>
 
-  <!-- Bottom Prompt Pill (Clickable directly!) -->
+  <!-- Bottom Prompt Pill -->
   <div id="hud">
     <div class="action-btn" id="nextBtn">Tap anywhere ❤️</div>
   </div>
@@ -1040,6 +1225,124 @@
 
     document.getElementById('herName1').textContent = HER_NAME;
 
+    // =========================================================================
+    // PART 0: UK MIDNIGHT COUNTDOWN (12 JAN, 00:00:00 UK TIME) & BYPASS
+    // =========================================================================
+    // In January, UK (Europe/London) is on GMT (UTC+00:00).
+    // Automatically picks Jan 12 of the current year if not passed yet, otherwise next Jan 12.
+    function getTargetUkMidnightMs() {
+      const now = new Date();
+      const year = now.getUTCFullYear();
+      const candidate = Date.UTC(year, 0, 12, 0, 0, 0); // Jan 12, 00:00:00 UK (GMT)
+      return now.getTime() < candidate ? candidate : Date.UTC(year + 1, 0, 12, 0, 0, 0);
+    }
+
+    const TARGET_MS = getTargetUkMidnightMs();
+    let isUnlocked = false;
+    let countdownTimer = null;
+
+    // Down-to-Up rolling digit animation helper
+    const prevDigits = {};
+    function setRollingDigit(slotId, newChar) {
+      if (prevDigits[slotId] === newChar) return;
+      const slot = document.getElementById(slotId);
+      if (!slot) return;
+
+      const oldSpan = slot.querySelector('span.curr');
+      if (oldSpan) {
+        oldSpan.classList.remove('curr');
+        oldSpan.classList.add('exit-up');
+        setTimeout(() => oldSpan.remove(), 380);
+      }
+
+      const newSpan = document.createElement('span');
+      newSpan.textContent = newChar;
+      newSpan.className = 'curr enter-from-down';
+      slot.appendChild(newSpan);
+      prevDigits[slotId] = newChar;
+    }
+
+    function unlockBirthdayPage() {
+      if (isUnlocked) return;
+      isUnlocked = true;
+      if (countdownTimer) clearInterval(countdownTimer);
+      document.getElementById('countdownGate').classList.add('unlocked');
+    }
+
+    function updateCountdown() {
+      if (isUnlocked) return;
+      const diff = TARGET_MS - Date.now();
+      if (diff <= 0) {
+        unlockBirthdayPage();
+        return;
+      }
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const mins = Math.floor((totalSeconds % 3600) / 60);
+      const secs = totalSeconds % 60;
+
+      // On the last day (less than 24 hours left, days === 0), show ONLY Hour : Min : Sec
+      const unitDays = document.getElementById('unit-days');
+      const sepDays = document.getElementById('sep-days');
+      if (days === 0) {
+        unitDays.style.display = 'none';
+        sepDays.style.display = 'none';
+      } else {
+        unitDays.style.display = 'flex';
+        sepDays.style.display = 'block';
+        const dStr = String(days).padStart(2, '0');
+        setRollingDigit('d0', dStr[0]);
+        setRollingDigit('d1', dStr[1]);
+      }
+
+      const hStr = String(hours).padStart(2, '0');
+      const mStr = String(mins).padStart(2, '0');
+      const sStr = String(secs).padStart(2, '0');
+
+      setRollingDigit('h0', hStr[0]);
+      setRollingDigit('h1', hStr[1]);
+      setRollingDigit('m0', mStr[0]);
+      setRollingDigit('m1', mStr[1]);
+      setRollingDigit('s0', sStr[0]);
+      setRollingDigit('s1', sStr[1]);
+    }
+
+    updateCountdown();
+    countdownTimer = setInterval(updateCountdown, 250);
+
+    // Testing Bypass Shortcut: Press Ctrl + S + M together
+    const pressedKeys = new Set();
+    window.addEventListener('keydown', (e) => {
+      const k = e.key.toLowerCase();
+      pressedKeys.add(k);
+
+      // Prevent browser Save dialog when Ctrl+S is held for the Ctrl+S+M shortcut
+      if (e.ctrlKey && (k === 's' || k === 'm')) {
+        e.preventDefault();
+      }
+
+      if (e.ctrlKey && pressedKeys.has('s') && pressedKeys.has('m')) {
+        unlockBirthdayPage();
+      }
+    });
+
+    window.addEventListener('keyup', (e) => {
+      pressedKeys.delete(e.key.toLowerCase());
+      if (!e.ctrlKey) pressedKeys.clear();
+    });
+
+    // Optional mobile convenience: 5 rapid taps on "Time to go" label also bypasses for phone testing
+    let labelTaps = 0;
+    let labelTapTimer = null;
+    document.getElementById('timeToGoLabel').addEventListener('click', () => {
+      labelTaps++;
+      clearTimeout(labelTapTimer);
+      labelTapTimer = setTimeout(() => { labelTaps = 0; }, 1200);
+      if (labelTaps >= 5) unlockBirthdayPage();
+    });
+
     // --- PART 1: TAP-TO-ADVANCE SLIDES ---
     let currentSlide = 1;
     const totalSlides = 7;
@@ -1089,6 +1392,7 @@
     }
 
     function advancePhase() {
+      if (!isUnlocked) return;
       if (currentPhase === 'intro') {
         if (currentSlide < totalSlides) {
           currentSlide++;
