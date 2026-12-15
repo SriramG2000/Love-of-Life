@@ -57,6 +57,7 @@
       color: #ffffff;
       opacity: 0.9;
       margin-bottom: 22px;
+      cursor: pointer;
     }
 
     .cd-row {
@@ -512,7 +513,8 @@
 
     .grow-ans { animation: grow-ans 2s var(--d) backwards; }
     .growing-grass { animation: growing-grass-ans 1s 2s backwards; }
-    .not-loaded * { animation-play-state: paused !important; }
+    /* Scoped ONLY to #flowerStage so countdown rolling animations run immediately! */
+    #flowerStage.not-loaded * { animation-play-state: paused !important; }
 
     /* ================= PART 2B: SOLID BUGATTI / BURGUNDY HEART ================= */
     #heartStage {
@@ -848,7 +850,7 @@
     }
   </style>
 </head>
-<body class="not-loaded">
+<body>
 
   <!-- ================= PART 0: UK MIDNIGHT COUNTDOWN GATE ================= -->
   <div id="countdownGate">
@@ -943,7 +945,7 @@
   </div>
 
   <!-- ================= PART 2A: CSS BLOSSOMING FLOWERS AT MAGICAL NIGHT ================= -->
-  <div id="flowerStage">
+  <div id="flowerStage" class="not-loaded">
     <div class="night"></div>
     <div class="flowers">
       <div class="flower flower--1">
@@ -1228,8 +1230,6 @@
     // =========================================================================
     // PART 0: UK MIDNIGHT COUNTDOWN (12 JAN, 00:00:00 UK TIME) & BYPASS
     // =========================================================================
-    // In January, UK (Europe/London) is on GMT (UTC+00:00).
-    // Automatically picks Jan 12 of the current year if not passed yet, otherwise next Jan 12.
     function getTargetUkMidnightMs() {
       const now = new Date();
       const year = now.getUTCFullYear();
@@ -1244,9 +1244,18 @@
     // Down-to-Up rolling digit animation helper
     const prevDigits = {};
     function setRollingDigit(slotId, newChar) {
-      if (prevDigits[slotId] === newChar) return;
       const slot = document.getElementById(slotId);
       if (!slot) return;
+
+      // On first load, render immediately without animation so digits appear right away
+      if (prevDigits[slotId] === undefined) {
+        const initialSpan = slot.querySelector('span.curr');
+        if (initialSpan) initialSpan.textContent = newChar;
+        prevDigits[slotId] = newChar;
+        return;
+      }
+
+      if (prevDigits[slotId] === newChar) return;
 
       const oldSpan = slot.querySelector('span.curr');
       if (oldSpan) {
@@ -1318,7 +1327,6 @@
       const k = e.key.toLowerCase();
       pressedKeys.add(k);
 
-      // Prevent browser Save dialog when Ctrl+S is held for the Ctrl+S+M shortcut
       if (e.ctrlKey && (k === 's' || k === 'm')) {
         e.preventDefault();
       }
@@ -1333,7 +1341,7 @@
       if (!e.ctrlKey) pressedKeys.clear();
     });
 
-    // Optional mobile convenience: 5 rapid taps on "Time to go" label also bypasses for phone testing
+    // Mobile testing bypass: tap "Time to go" 5 times quickly
     let labelTaps = 0;
     let labelTapTimer = null;
     document.getElementById('timeToGoLabel').addEventListener('click', () => {
@@ -1403,7 +1411,7 @@
           document.getElementById('hud').classList.add('visible');
           document.getElementById('nextBtn').textContent = "Tap anywhere ❤️";
           setTimeout(() => {
-            document.body.classList.remove('not-loaded');
+            document.getElementById('flowerStage').classList.remove('not-loaded');
           }, 250);
         }
       } else if (currentPhase === 'flowers') {
