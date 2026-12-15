@@ -76,61 +76,42 @@
     .cd-digits {
       display: flex;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 14px;
-      padding: 12px 10px;
+      padding: 12px 12px;
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
     }
 
-    /* Down-to-Up Rolling Digit Slot */
+    /* Down-to-Up 2-Row Rolling Track (Zero Overlap) */
     .digit-slot {
-      position: relative;
       width: 28px;
       height: 52px;
       overflow: hidden;
       font-family: 'JetBrains Mono', monospace;
       font-size: 2.5rem;
       font-weight: 700;
-      line-height: 52px;
       color: #ffffff;
       text-align: center;
     }
 
-    .digit-slot span {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 0;
-      height: 52px;
-      display: block;
-      will-change: transform, opacity;
-    }
-
-    .digit-slot span.curr {
+    .digit-track {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 200%;
       transform: translateY(0%);
-      opacity: 1;
+      will-change: transform;
     }
 
-    /* Old digit exits UPWARD */
-    .digit-slot span.exit-up {
-      animation: slideUpOut 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    /* New digit enters FROM BOTTOM TO TOP (down to up) */
-    .digit-slot span.enter-from-down {
-      animation: slideUpIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes slideUpOut {
-      0%   { transform: translateY(0%); opacity: 1; }
-      100% { transform: translateY(-100%); opacity: 0; }
-    }
-
-    @keyframes slideUpIn {
-      0%   { transform: translateY(100%); opacity: 0; }
-      100% { transform: translateY(0%); opacity: 1; }
+    .digit-cell {
+      width: 100%;
+      height: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
     }
 
     .cd-sep {
@@ -158,9 +139,8 @@
     }
 
     @media (max-width: 420px) {
-      .digit-slot { width: 22px; height: 42px; font-size: 1.95rem; line-height: 42px; }
-      .digit-slot span { height: 42px; }
-      .cd-digits { padding: 10px 7px; border-radius: 10px; }
+      .digit-slot { width: 22px; height: 42px; font-size: 1.95rem; }
+      .cd-digits { padding: 10px 8px; border-radius: 10px; gap: 2px; }
       .cd-row { gap: 6px; }
       .cd-sep { font-size: 1.5rem; }
     }
@@ -513,7 +493,6 @@
 
     .grow-ans { animation: grow-ans 2s var(--d) backwards; }
     .growing-grass { animation: growing-grass-ans 1s 2s backwards; }
-    /* Scoped ONLY to #flowerStage so countdown rolling animations run immediately! */
     #flowerStage.not-loaded * { animation-play-state: paused !important; }
 
     /* ================= PART 2B: SOLID BUGATTI / BURGUNDY HEART ================= */
@@ -860,8 +839,8 @@
       <!-- Days Unit (hidden automatically on the last day when < 24h left) -->
       <div class="cd-unit" id="unit-days">
         <div class="cd-digits">
-          <div class="digit-slot" id="d0"><span class="curr">0</span></div>
-          <div class="digit-slot" id="d1"><span class="curr">0</span></div>
+          <div class="digit-slot" id="d0"><div class="digit-track"><div class="digit-cell">0</div><div class="digit-cell">0</div></div></div>
+          <div class="digit-slot" id="d1"><div class="digit-track"><div class="digit-cell">0</div><div class="digit-cell">0</div></div></div>
         </div>
         <div class="cd-unit-name">Days</div>
       </div>
@@ -870,8 +849,8 @@
       <!-- Hours Unit -->
       <div class="cd-unit" id="unit-hours">
         <div class="cd-digits">
-          <div class="digit-slot" id="h0"><span class="curr">0</span></div>
-          <div class="digit-slot" id="h1"><span class="curr">0</span></div>
+          <div class="digit-slot" id="h0"><div class="digit-track"><div class="digit-cell">0</div><div class="digit-cell">0</div></div></div>
+          <div class="digit-slot" id="h1"><div class="digit-track"><div class="digit-cell">0</div><div class="digit-cell">0</div></div></div>
         </div>
         <div class="cd-unit-name">Hours</div>
       </div>
@@ -880,8 +859,8 @@
       <!-- Minutes Unit -->
       <div class="cd-unit" id="unit-mins">
         <div class="cd-digits">
-          <div class="digit-slot" id="m0"><span class="curr">0</span></div>
-          <div class="digit-slot" id="m1"><span class="curr">0</span></div>
+          <div class="digit-slot" id="m0"><div class="digit-track"><div class="digit-cell">0</div><div class="digit-cell">0</div></div></div>
+          <div class="digit-slot" id="m1"><div class="digit-track"><div class="digit-cell">0</div><div class="digit-cell">0</div></div></div>
         </div>
         <div class="cd-unit-name">Mins</div>
       </div>
@@ -890,8 +869,8 @@
       <!-- Seconds Unit -->
       <div class="cd-unit" id="unit-secs">
         <div class="cd-digits">
-          <div class="digit-slot" id="s0"><span class="curr">0</span></div>
-          <div class="digit-slot" id="s1"><span class="curr">0</span></div>
+          <div class="digit-slot" id="s0"><div class="digit-track"><div class="digit-cell">0</div><div class="digit-cell">0</div></div></div>
+          <div class="digit-slot" id="s1"><div class="digit-track"><div class="digit-cell">0</div><div class="digit-cell">0</div></div></div>
         </div>
         <div class="cd-unit-name">Secs</div>
       </div>
@@ -1239,54 +1218,61 @@
 
     const TARGET_MS = getTargetUkMidnightMs();
     let isUnlocked = false;
-    let countdownTimer = null;
+    let tickTimeout = null;
 
-    // Down-to-Up rolling digit animation helper
+    // Zero-overlap 2-row vertical rolling track (rolls bottom-to-top on every digit change)
     const prevDigits = {};
     function setRollingDigit(slotId, newChar) {
       const slot = document.getElementById(slotId);
       if (!slot) return;
+      const track = slot.querySelector('.digit-track');
+      const cells = track.querySelectorAll('.digit-cell');
 
-      // On first load, render immediately without animation so digits appear right away
+      // Initial render without animation
       if (prevDigits[slotId] === undefined) {
-        const initialSpan = slot.querySelector('span.curr');
-        if (initialSpan) initialSpan.textContent = newChar;
+        track.style.transition = 'none';
+        track.style.transform = 'translateY(0%)';
+        cells[0].textContent = newChar;
+        cells[1].textContent = newChar;
         prevDigits[slotId] = newChar;
         return;
       }
 
       if (prevDigits[slotId] === newChar) return;
 
-      const oldSpan = slot.querySelector('span.curr');
-      if (oldSpan) {
-        oldSpan.classList.remove('curr');
-        oldSpan.classList.add('exit-up');
-        setTimeout(() => oldSpan.remove(), 380);
-      }
+      const oldChar = prevDigits[slotId];
+      // Place old digit on top cell, new digit on bottom cell, reset to 0%, then slide track up to -50%
+      track.style.transition = 'none';
+      cells[0].textContent = oldChar;
+      cells[1].textContent = newChar;
+      track.style.transform = 'translateY(0%)';
 
-      const newSpan = document.createElement('span');
-      newSpan.textContent = newChar;
-      newSpan.className = 'curr enter-from-down';
-      slot.appendChild(newSpan);
+      // Force synchronous reflow so the browser commits the starting position
+      void track.offsetHeight;
+
+      track.style.transition = 'transform 0.36s cubic-bezier(0.22, 1, 0.36, 1)';
+      track.style.transform = 'translateY(-50%)';
       prevDigits[slotId] = newChar;
     }
 
     function unlockBirthdayPage() {
       if (isUnlocked) return;
       isUnlocked = true;
-      if (countdownTimer) clearInterval(countdownTimer);
+      if (tickTimeout) clearTimeout(tickTimeout);
       document.getElementById('countdownGate').classList.add('unlocked');
     }
 
     function updateCountdown() {
       if (isUnlocked) return;
-      const diff = TARGET_MS - Date.now();
+      const now = Date.now();
+      const diff = TARGET_MS - now;
       if (diff <= 0) {
         unlockBirthdayPage();
         return;
       }
 
-      const totalSeconds = Math.floor(diff / 1000);
+      // Use Math.ceil on seconds so it hits 00:00:00 right as diff reaches 0
+      const totalSeconds = Math.ceil(diff / 1000);
       const days = Math.floor(totalSeconds / 86400);
       const hours = Math.floor((totalSeconds % 86400) / 3600);
       const mins = Math.floor((totalSeconds % 3600) / 60);
@@ -1316,10 +1302,13 @@
       setRollingDigit('m1', mStr[1]);
       setRollingDigit('s0', sStr[0]);
       setRollingDigit('s1', sStr[1]);
+
+      // Schedule next tick right at the next exact second boundary
+      const delay = (diff % 1000) || 1000;
+      tickTimeout = setTimeout(updateCountdown, delay + 15);
     }
 
     updateCountdown();
-    countdownTimer = setInterval(updateCountdown, 250);
 
     // Testing Bypass Shortcut: Press Ctrl + S + M together
     const pressedKeys = new Set();
