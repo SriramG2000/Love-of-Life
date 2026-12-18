@@ -145,6 +145,124 @@
       .cd-sep { font-size: 1.5rem; }
     }
 
+    /* ================= PART 0.5: LOGIN GATE (AFTER COUNTDOWN) ================= */
+    #loginGate {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #1b070e 0%, #060204 80%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    #loginGate.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #loginGate.unlocked {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.04);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 360px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 90, 120, 0.28);
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+    .login-card.shake {
+      animation: shakeX 0.35s ease;
+    }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    .login-icon {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+    .login-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+    .login-card p {
+      font-size: 0.9rem;
+      color: #d6c2c7;
+      margin-bottom: 20px;
+    }
+
+    .login-field {
+      width: 100%;
+      text-align: left;
+      margin-bottom: 14px;
+    }
+    .login-field label {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #ff8fa3;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .login-field input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(0, 0, 0, 0.35);
+      color: #ffffff;
+      font-family: 'Work Sans', sans-serif;
+      font-size: 1rem;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+      transition: border-color 0.25s ease;
+    }
+    .login-field input:focus {
+      border-color: #ff4d6d;
+    }
+
+    #loginError {
+      min-height: 20px;
+      font-size: 0.85rem;
+      color: #ff758f;
+      margin-bottom: 10px;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 13px 20px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #b81434, #e6395b);
+      color: #ffffff;
+      font-family: 'Work Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(184, 20, 52, 0.45);
+      transition: transform 0.15s ease;
+    }
+    .login-btn:active {
+      transform: scale(0.97);
+    }
+
     /* ================= PART 1: TAP-ADVANCE INTRO ================= */
     #part1 {
       position: fixed;
@@ -672,7 +790,7 @@
       display: inline-block;
     }
 
-    /* ================= PART 4: INTERACTIVE PHOTO WALL ================= */
+    /* ================= PART 4: INTERACTIVE PHOTO & VIDEO WALL ================= */
     #photoWall {
       position: fixed;
       inset: 0;
@@ -755,11 +873,27 @@
       justify-content: center;
       position: relative;
     }
-    .polaroid-img-wrap img {
+    .polaroid-img-wrap img,
+    .polaroid-img-wrap video {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+    .play-badge {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.65);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      padding-left: 3px;
+      pointer-events: none;
     }
     .polaroid-placeholder {
       color: #ffb3c1;
@@ -786,7 +920,7 @@
     #lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.9);
+      background: rgba(0, 0, 0, 0.92);
       z-index: 80;
       display: none;
       flex-direction: column;
@@ -808,7 +942,8 @@
       text-align: center;
       box-shadow: 0 20px 60px rgba(0,0,0,0.8);
     }
-    .lb-card img {
+    .lb-card img,
+    .lb-card video {
       max-width: 100%;
       max-height: 62vh;
       border-radius: 4px;
@@ -877,6 +1012,28 @@
     </div>
 
     <div class="cd-sub">12 Jan • 12:00 AM UK Time</div>
+  </div>
+
+  <!-- ================= PART 0.5: LOGIN GATE (AFTER COUNTDOWN) ================= -->
+  <div id="loginGate">
+    <form class="login-card" id="loginForm" autocomplete="off">
+      <div class="login-icon">🔐</div>
+      <h2>Welcome, My Love ❤️</h2>
+      <p>Enter your username and password to open your birthday surprise.</p>
+
+      <div class="login-field">
+        <label for="loginUser">Username</label>
+        <input type="text" id="loginUser" placeholder="Enter username" autocomplete="off" />
+      </div>
+
+      <div class="login-field">
+        <label for="loginPass">Password</label>
+        <input type="password" id="loginPass" placeholder="Enter password" autocomplete="off" />
+      </div>
+
+      <div id="loginError"></div>
+      <button type="submit" class="login-btn">Unlock Surprise ✨</button>
+    </form>
   </div>
 
   <!-- ================= PART 1: TAP-ADVANCE INTRO ================= -->
@@ -1166,41 +1323,44 @@
     <button id="toPhotoWallBtn">See Our Photo Wall 📸 ❤️</button>
   </div>
 
-  <!-- ================= PART 4: PHOTO WALL ================= -->
+  <!-- ================= PART 4: PHOTO & VIDEO WALL ================= -->
   <div id="photoWall">
     <div class="pw-header">
       <div class="pw-badge">Our Memories • Jan 12</div>
       <h2>Every Moment With You ❤️</h2>
-      <p>Tap any photo to open it</p>
+      <p>Tap any photo or video to open it</p>
     </div>
 
     <div class="polaroid-grid" id="polaroidGrid"></div>
   </div>
 
-  <!-- Lightbox Modal for Enlarged Photo -->
+  <!-- Lightbox Modal for Enlarged Photo / Video -->
   <div id="lightbox">
     <div class="lb-card">
-      <img id="lbImg" src="" alt="Memory" />
+      <img id="lbImg" src="" alt="Memory" style="display:none;" />
+      <video id="lbVideo" src="" controls playsinline style="display:none;"></video>
       <div class="lb-caption" id="lbCaption"></div>
     </div>
-    <div class="lb-close">Tap anywhere to close</div>
+    <div class="lb-close">Tap outside to close</div>
   </div>
 
   <script>
     // ==========================================
-    // 1. CUSTOMIZE HER NAME HERE:
+    // 1. CUSTOMIZE HER NAME & LOGIN CREDENTIALS HERE:
     const HER_NAME = "Moni Chellamaaaa";
+    const VALID_USERNAME = "Moni";
+    const VALID_PASSWORD = "ILOVEYOUSRI";
 
-    // 2. ADD YOUR PHOTOS HERE (Upload photo1.jpg, photo2.jpg, etc. to your GitHub repo):
-    const PHOTOS = [
+    // 2. ADD YOUR PHOTOS & VIDEOS HERE (Upload them to the same root folder in GitHub):
+    const MEDIA = [
       { src: "photo1.jpg", caption: "My favorite smile ❤️" },
+      { src: "video1.mp4", caption: "Our favorite memory together 🎥" },
       { src: "photo2.jpg", caption: "Always together, even miles apart ✨" },
       { src: "photo3.jpg", caption: "Counting down to seeing you again 🥰" },
       { src: "photo4.jpg", caption: "Happy Birthday, my love 🎂" },
       { src: "photo5.jpg", caption: "Every day is brighter with you 🌸" },
       { src: "photo6.jpg", caption: "Forever & always 💫" },
-      { src: "photo7.jpg", caption: "My favorite person in the world 💕" },
-      { src: "photo8.jpg", caption: "Here's to many more birthdays together 🥂" }
+      { src: "photo7.jpg", caption: "My favorite person in the world 💕" }
     ];
     // ==========================================
 
@@ -1217,7 +1377,8 @@
     }
 
     const TARGET_MS = getTargetUkMidnightMs();
-    let isUnlocked = false;
+    let isCountdownDone = false;
+    let isLoggedIn = false;
     let tickTimeout = null;
 
     // Zero-overlap 2-row vertical rolling track (rolls bottom-to-top on every digit change)
@@ -1228,7 +1389,6 @@
       const track = slot.querySelector('.digit-track');
       const cells = track.querySelectorAll('.digit-cell');
 
-      // Initial render without animation
       if (prevDigits[slotId] === undefined) {
         track.style.transition = 'none';
         track.style.transform = 'translateY(0%)';
@@ -1241,13 +1401,11 @@
       if (prevDigits[slotId] === newChar) return;
 
       const oldChar = prevDigits[slotId];
-      // Place old digit on top cell, new digit on bottom cell, reset to 0%, then slide track up to -50%
       track.style.transition = 'none';
       cells[0].textContent = oldChar;
       cells[1].textContent = newChar;
       track.style.transform = 'translateY(0%)';
 
-      // Force synchronous reflow so the browser commits the starting position
       void track.offsetHeight;
 
       track.style.transition = 'transform 0.36s cubic-bezier(0.22, 1, 0.36, 1)';
@@ -1255,30 +1413,29 @@
       prevDigits[slotId] = newChar;
     }
 
-    function unlockBirthdayPage() {
-      if (isUnlocked) return;
-      isUnlocked = true;
+    function showLoginGate() {
+      if (isCountdownDone) return;
+      isCountdownDone = true;
       if (tickTimeout) clearTimeout(tickTimeout);
       document.getElementById('countdownGate').classList.add('unlocked');
+      document.getElementById('loginGate').classList.add('show');
     }
 
     function updateCountdown() {
-      if (isUnlocked) return;
+      if (isCountdownDone) return;
       const now = Date.now();
       const diff = TARGET_MS - now;
       if (diff <= 0) {
-        unlockBirthdayPage();
+        showLoginGate();
         return;
       }
 
-      // Use Math.ceil on seconds so it hits 00:00:00 right as diff reaches 0
       const totalSeconds = Math.ceil(diff / 1000);
       const days = Math.floor(totalSeconds / 86400);
       const hours = Math.floor((totalSeconds % 86400) / 3600);
       const mins = Math.floor((totalSeconds % 3600) / 60);
       const secs = totalSeconds % 60;
 
-      // On the last day (less than 24 hours left, days === 0), show ONLY Hour : Min : Sec
       const unitDays = document.getElementById('unit-days');
       const sepDays = document.getElementById('sep-days');
       if (days === 0) {
@@ -1303,14 +1460,13 @@
       setRollingDigit('s0', sStr[0]);
       setRollingDigit('s1', sStr[1]);
 
-      // Schedule next tick right at the next exact second boundary
       const delay = (diff % 1000) || 1000;
       tickTimeout = setTimeout(updateCountdown, delay + 15);
     }
 
     updateCountdown();
 
-    // Testing Bypass Shortcut: Press Ctrl + S + M together
+    // Testing Bypass Shortcut: Press Ctrl + S + M together -> jumps to Login Gate
     const pressedKeys = new Set();
     window.addEventListener('keydown', (e) => {
       const k = e.key.toLowerCase();
@@ -1321,7 +1477,7 @@
       }
 
       if (e.ctrlKey && pressedKeys.has('s') && pressedKeys.has('m')) {
-        unlockBirthdayPage();
+        showLoginGate();
       }
     });
 
@@ -1337,7 +1493,30 @@
       labelTaps++;
       clearTimeout(labelTapTimer);
       labelTapTimer = setTimeout(() => { labelTaps = 0; }, 1200);
-      if (labelTaps >= 5) unlockBirthdayPage();
+      if (labelTaps >= 5) showLoginGate();
+    });
+
+    // =========================================================================
+    // PART 0.5: LOGIN FORM HANDLER
+    // =========================================================================
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const userVal = document.getElementById('loginUser').value.trim();
+      const passVal = document.getElementById('loginPass').value.trim();
+      const errEl = document.getElementById('loginError');
+      const card = document.getElementById('loginForm');
+
+      // Case-insensitive match so mobile auto-capitalization never locks her out
+      if (userVal.toLowerCase() === VALID_USERNAME.toLowerCase() && passVal.toUpperCase() === VALID_PASSWORD.toUpperCase()) {
+        errEl.textContent = "";
+        isLoggedIn = true;
+        document.getElementById('loginGate').classList.add('unlocked');
+      } else {
+        errEl.textContent = "Wrong username or password ❤️ Try again!";
+        card.classList.remove('shake');
+        void card.offsetWidth;
+        card.classList.add('shake');
+      }
     });
 
     // --- PART 1: TAP-TO-ADVANCE SLIDES ---
@@ -1389,7 +1568,7 @@
     }
 
     function advancePhase() {
-      if (!isUnlocked) return;
+      if (!isLoggedIn) return;
       if (currentPhase === 'intro') {
         if (currentSlide < totalSlides) {
           currentSlide++;
@@ -1636,13 +1815,18 @@
       });
     });
 
-    // --- PART 4: PHOTO WALL ---
+    // --- PART 4: PHOTO & VIDEO WALL ---
+    function isVideoFile(src) {
+      return /\.(mp4|mov|webm|m4v)(\?.*)?$/i.test(src);
+    }
+
     function buildPhotoWall() {
       const grid = document.getElementById('polaroidGrid');
       grid.innerHTML = "";
       const rotations = [-2.5, 2, -1.5, 2.8, -2, 1.8, -2.2, 2.4];
 
-      PHOTOS.forEach((item, idx) => {
+      MEDIA.forEach((item, idx) => {
+        const isVid = isVideoFile(item.src);
         const card = document.createElement('div');
         card.className = 'polaroid';
         card.style.setProperty('--rot', rotations[idx % rotations.length] + 'deg');
@@ -1650,14 +1834,33 @@
         const imgWrap = document.createElement('div');
         imgWrap.className = 'polaroid-img-wrap';
 
-        const img = document.createElement('img');
-        img.src = item.src;
-        img.alt = item.caption;
-        img.onerror = () => {
-          img.remove();
-          imgWrap.innerHTML = `<div class="polaroid-placeholder">📸<span>${item.src}</span></div>`;
-        };
-        imgWrap.appendChild(img);
+        let mediaEl;
+        if (isVid) {
+          mediaEl = document.createElement('video');
+          mediaEl.src = item.src;
+          mediaEl.muted = true;
+          mediaEl.playsInline = true;
+          mediaEl.preload = 'metadata';
+          mediaEl.onerror = () => {
+            mediaEl.remove();
+            imgWrap.innerHTML = `<div class="polaroid-placeholder">🎬<span>${item.src}</span></div>`;
+          };
+          imgWrap.appendChild(mediaEl);
+
+          const badge = document.createElement('div');
+          badge.className = 'play-badge';
+          badge.textContent = '▶';
+          imgWrap.appendChild(badge);
+        } else {
+          mediaEl = document.createElement('img');
+          mediaEl.src = item.src;
+          mediaEl.alt = item.caption;
+          mediaEl.onerror = () => {
+            mediaEl.remove();
+            imgWrap.innerHTML = `<div class="polaroid-placeholder">📸<span>${item.src}</span></div>`;
+          };
+          imgWrap.appendChild(mediaEl);
+        }
 
         const cap = document.createElement('div');
         cap.className = 'polaroid-caption';
@@ -1667,11 +1870,22 @@
         card.appendChild(cap);
 
         card.addEventListener('click', () => {
-          if (img.parentNode) {
-            document.getElementById('lbImg').src = item.src;
-            document.getElementById('lbCaption').textContent = item.caption;
-            document.getElementById('lightbox').classList.add('show');
+          const lbImg = document.getElementById('lbImg');
+          const lbVideo = document.getElementById('lbVideo');
+          document.getElementById('lbCaption').textContent = item.caption;
+
+          if (isVid) {
+            lbImg.style.display = 'none';
+            lbVideo.src = item.src;
+            lbVideo.style.display = 'block';
+            lbVideo.play().catch(() => {});
+          } else {
+            lbVideo.pause();
+            lbVideo.style.display = 'none';
+            lbImg.src = item.src;
+            lbImg.style.display = 'block';
           }
+          document.getElementById('lightbox').classList.add('show');
         });
 
         grid.appendChild(card);
@@ -1685,7 +1899,11 @@
       document.getElementById('photoWall').classList.add('show');
     });
 
-    document.getElementById('lightbox').addEventListener('click', () => {
+    document.getElementById('lightbox').addEventListener('click', (e) => {
+      if (e.target.tagName.toLowerCase() === 'video') return;
+      const lbVideo = document.getElementById('lbVideo');
+      lbVideo.pause();
+      lbVideo.src = "";
       document.getElementById('lightbox').classList.remove('show');
     });
   </script>
